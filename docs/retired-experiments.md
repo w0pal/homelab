@@ -12,6 +12,7 @@ No internal, work, client, employer, professional, or non-homelab project is rec
 | Cockpit | Not installed. DNS rewrite removed. | No replacement. |
 | Uptime Kuma | Not installed. DNS rewrite removed. | No replacement. |
 | Watchtower | Container and compose file removed. | `scripts/podman-auto-update.sh` runs `podman auto-update` every Monday at 03:00 Asia/Jakarta from root's crontab. |
+| DVWA | Containers, network, volume and compose file removed. | No replacement. Lab is gone. |
 | ZTE B860H | Old hardware retired. | HP EliteDesk 800 G3 DM 35W, hostname `takamatsu`. |
 
 ## Removed configs

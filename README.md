@@ -58,11 +58,6 @@ The tables below show what is live on `takamatsu`. Retired experiments live in `
         <td>Vaultwarden</td>
         <td>Lightweight Bitwarden-compatible password manager with WebSocket support for live sync</td>
     </tr>
-    <tr>
-        <td><img src="https://cdn.jsdelivr.net/gh/walkxcode/dashboard-icons/svg/podman.svg" width="32" /></td>
-        <td>DVWA</td>
-        <td>Damn Vulnerable Web Application lab with its own MariaDB, bound to 127.0.0.1:8081 so only the host can reach it</td>
-    </tr>
 </table>
 
 <h2>🌐 Remote Access</h2>
@@ -153,7 +148,6 @@ Nginx Proxy Manager (192.168.0.240:80, :443, :81)
 Direct ports:
         Wordcraft web :8090, file API :8091
         kanaos dashboard :3008
-        DVWA 127.0.0.1:8081 (host only)
 ```
 
 ## Service Details
@@ -165,7 +159,6 @@ Direct ports:
 | Vaultwarden | 8080 (internal) | `shared-web` | `/alive` endpoint |
 | Nextcloud | 80 (via NPM) | `nextcloud_backend`, `shared-web` | MariaDB healthcheck |
 | Wordcraft | 8090, 8091 | bridge | none |
-| DVWA | 8081 (127.0.0.1) | `dvwa_default` | none |
 | homelab-shell | none (outbound only) | `homelab-shell_default` | none |
 | homelab-fetch | none (outbound only) | `homelab-fetch_default` | none |
 | kanaos | 3008 | bridge | none |
@@ -229,9 +222,6 @@ podman-compose -f podman/podman-nextcloud.yml up -d
 
 # Wordcraft (paths assume $HOME)
 podman-compose -f podman/podman-wordcraft.yml up -d
-
-# DVWA lab, reachable only from the host
-podman-compose -f podman/podman-dvwa.yml up -d
 
 # kanaos dashboard on port 3008
 podman-compose -f podman/podman-kanaos.yml up -d

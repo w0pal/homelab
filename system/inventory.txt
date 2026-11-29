@@ -3,25 +3,10 @@ host_model=HP EliteDesk 800 G3 DM 35W
 arch=x86_64
 os=alpine 3.24.4
 podman_containers:
-adguardhome
-homelab-fetch
-homelab-shell
-kanaos
-lab-dvwa
-lab-dvwa-db
-nextcloud-app-1
-nextcloud-db-1
-nextcloud-redis-1
-nextcloud-storage-watcher-1
-nginx-proxy-manager
-vaultwarden
-wordcraft-files
-wordcraft-web
 unmanaged_container_count: 0
 unmanaged_container_fingerprint: 01ba4719c80b6fe9
 podman_compose_dirs:
 podman-adguard.yml
-podman-dvwa.yml
 podman-fetch.yml
 podman-kanaos.yml
 podman-nextcloud.yml
