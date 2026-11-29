@@ -1,4 +1,5 @@
 aardvark-dns
+acl
 alpine-base
 alsa-lib
 aom
@@ -23,6 +24,7 @@ dnsmasq
 doas
 dosfstools
 e2fsprogs
+ethtool
 exfatprogs
 expat
 fftw
