@@ -17,3 +17,7 @@
 
 # Hourly homelab repo monitor (silent; no Paseo notification)
 0 * * * * cd $HOME/homelab && LIMIT=20 ./scripts/repo-monitor.sh >> $HOME/.local/log/homelab-repo-monitor.log 2>&1
+
+# bansos-router local model daemon (Hermes GitOps model endpoint)
+@reboot $HOME/.nix-profile/bin/node $HOME/.npm-global/lib/node_modules/bansos-router/dist/cli/index.js start --bg >> $HOME/.local/log/bansos-daemon.log 2>&1
+*/2 * * * * $HOME/.nix-profile/bin/node $HOME/.npm-global/lib/node_modules/bansos-router/dist/cli/index.js status --json >/dev/null 2>&1 || $HOME/.nix-profile/bin/node $HOME/.npm-global/lib/node_modules/bansos-router/dist/cli/index.js start --bg >> $HOME/.local/log/bansos-daemon.log 2>&1
