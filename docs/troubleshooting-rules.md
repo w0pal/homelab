@@ -94,7 +94,7 @@ It runs from root crontab every Monday at 03:00 WIB. Selected containers carry `
 
 C-states need no configuration on this host. `intel_idle` with the `menu` governor already exposes POLL/C1/C1E/C3/C6/C7s/C8 and the default `intel_idle.max_cstate` is 9. Do not add `intel_idle.max_cstate` or `idle=nomwait`; those restrict deep states and raise idle power.
 
-The runtime-only knobs are set by `system/etc/local.d/power-powersave.start`, which OpenRC's `local` service runs at boot. It sets the HWP energy preference to `balance_power` and keeps turbo and `max_perf_pct` at 100. Bootstrap installs that script with mode 755 so it actually runs. PCIe ASPM is left at the kernel default because this kernel only has `CONFIG_PCIEASPM_DEFAULT` built in.
+The runtime-only knobs are set by `system/etc/local.d/power-powersave.start`, which OpenRC's `local` service runs at boot. It sets the HWP energy preference to `balance_power` (ArchWiki's efficiency recommendation) and keeps turbo and `max_perf_pct` at 100. An interleaved idle A/B measured no benefit from `power` (package +0.24 W, psys +0.51 W on average), so `balance_power` is the default. Bootstrap installs that script with mode 755 so it actually runs. PCIe ASPM is left at the kernel default because this kernel only has `CONFIG_PCIEASPM_DEFAULT` built in.
 
 Verify after a reboot:
 

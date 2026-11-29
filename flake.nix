@@ -22,6 +22,7 @@
         codex
         (php83Packages.composer)
         dmidecode
+        e2fsprogs
         eza
         fastfetch
         fd
