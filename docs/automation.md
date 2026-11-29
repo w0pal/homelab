@@ -27,6 +27,13 @@ Dry run is the default: `./scripts/cleanup-homelab.sh`.
 apk cache cleaning needs root, so the script skips that step unless it is run
 with `doas`.
 
+## External storage permissions
+
+`scripts/fix-storage-perms.sh` fixes the mount roots under `/mnt` after a disk
+reformat or replacement. Run it with `doas`. It sets the mount root to the
+homelab user, enables group write and adds an ACL for the Nextcloud container
+user. It does not recurse into existing data.
+
 ## Podman boot recovery
 
 The host uses rootful Podman on Alpine OpenRC. `scripts/podman-cgroup-boot.sh`
