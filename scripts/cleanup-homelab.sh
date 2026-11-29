@@ -68,7 +68,7 @@ fi
 # 2. Old Nix profile generations and unreachable store paths.
 if command -v nix >/dev/null 2>&1 || [ -x /usr/bin/nix ]; then
   NIX_BIN=$(command -v nix 2>/dev/null || echo /usr/bin/nix)
-  run_as_user "export NIX_CONFIG='experimental-features = nix-command flakes'; $NIX_BIN profile wipe-history && $NIX_BIN store gc"
+  run_as_user "export NIX_REMOTE=local; export NIX_CONFIG='experimental-features = nix-command flakes'; $NIX_BIN profile wipe-history && $NIX_BIN store gc"
 else
   echo "skip Nix history cleanup: nix not found"
 fi
