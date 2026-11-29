@@ -60,6 +60,12 @@ for f in "$HOME_DIR"/.config/nvim/* "$HOME_DIR"/.config/nvim/.[!.]*; do
   copy_file "$f" "configs/nvim/$(basename "$f")"
 done
 
+# tmux status bar files we maintain.
+copy_file "$HOME_DIR/.config/tmux/theme.conf" configs/tmux/theme.conf
+copy_file "$HOME_DIR/.config/tmux/scripts/cpu-usage.sh" configs/tmux/scripts/cpu-usage.sh
+copy_file "$HOME_DIR/.config/fastfetch/config.jsonc" configs/fastfetch/config.jsonc
+copy_file "$HOME_DIR/.config/fastfetch/scripts/packages.sh" configs/fastfetch/scripts/packages.sh
+
 # Refresh the pinned npm-global manifest from the live install.
 if [ -x "$HOME_DIR/.nix-profile/bin/node" ] && [ -f "$REPO_DIR/scripts/sync-npm-global.sh" ]; then
   sh "$REPO_DIR/scripts/sync-npm-global.sh" >/dev/null 2>&1 || true

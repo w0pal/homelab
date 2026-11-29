@@ -202,11 +202,17 @@ for f in "$REPO_DIR"/configs/local-bin/*; do
   install_file "$f" "$HOME_DIR/.local/bin/$(basename "$f")" 755
 done
 
+# tmux status bar theme and the /proc/stat CPU sampler.
+install_file "$REPO_DIR/configs/tmux/theme.conf" "$HOME_DIR/.config/tmux/theme.conf" 644
+install_file "$REPO_DIR/configs/tmux/scripts/cpu-usage.sh" "$HOME_DIR/.config/tmux/scripts/cpu-usage.sh" 755
+install_file "$REPO_DIR/configs/fastfetch/config.jsonc" "$HOME_DIR/.config/fastfetch/config.jsonc" 644
+install_file "$REPO_DIR/configs/fastfetch/scripts/packages.sh" "$HOME_DIR/.config/fastfetch/scripts/packages.sh" 755
+
 # Pinned npm-global manifest. node_modules are never tracked.
 install_file "$REPO_DIR/configs/npm-global/package.json" "$HOME_DIR/.npm-global/package.json" 644
 
 if [ "$APPLY" = 1 ]; then
-  chown -R "$USER_NAME" "$HOME_DIR/.config/zsh" "$HOME_DIR/.config/nvim" "$HOME_DIR/.zshrc" 2>/dev/null || true
+  chown -R "$USER_NAME" "$HOME_DIR/.config/zsh" "$HOME_DIR/.config/nvim" "$HOME_DIR/.config/tmux" "$HOME_DIR/.config/fastfetch" "$HOME_DIR/.zshrc" 2>/dev/null || true
   chown "$USER_NAME" "$HOME_DIR/.npm-global/package.json" 2>/dev/null || true
 fi
 
@@ -228,7 +234,7 @@ if [ "$PACKAGES" = 1 ]; then
   # Install the pinned Nix userland as the target user. This replaces the
   # manual npm install -g step for the tools packaged in nixpkgs.
   if command -v nix >/dev/null 2>&1; then
-    run_as_user "export NIX_CONFIG='experimental-features = nix-command flakes'; cd '$REPO_DIR' && nix profile install 'path:$REPO_DIR#default' && nix profile upgrade homelab"
+    run_as_user "export NIX_REMOTE=local; export NIX_CONFIG='experimental-features = nix-command flakes'; cd '$REPO_DIR' && nix profile install 'path:$REPO_DIR#default' && nix profile upgrade homelab"
   else
     echo "skip Nix profile: nix binary not found"
   fi
