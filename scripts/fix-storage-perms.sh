@@ -12,6 +12,8 @@ if [ "$USER_NAME" = root ] && [ -d "$REPO_DIR" ]; then
     USER_NAME=$repo_owner
   fi
 fi
+HOME_DIR=$(getent passwd "$USER_NAME" 2>/dev/null | cut -d: -f6 || true)
+[ -n "$HOME_DIR" ] || HOME_DIR="/home/$USER_NAME"
 
 if [ "$(id -u)" -ne 0 ]; then
   echo "This script needs root. Run: doas $0" >&2
@@ -28,5 +30,12 @@ for dir in /mnt/backup-ssd /mnt/usb-sda /mnt/backup /mnt/backup/gdrive; do
     setfacl -m u:33:rwx -m d:u:33:rwx "$dir" 2>/dev/null || true
   fi
 done
+
+# Nextcloud also needs write access to source directories when moving files
+# out of Host Storage. Directory ACLs are enough; file ACLs are inherited.
+if command -v setfacl >/dev/null 2>&1 && [ -d "$HOME_DIR/storage" ]; then
+  echo "setting Nextcloud ACL on storage directories"
+  find "$HOME_DIR/storage" -type d -exec setfacl -m u:33:rwx -m d:u:33:rwx {} + 2>/dev/null || true
+fi
 
 echo "done"

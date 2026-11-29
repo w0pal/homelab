@@ -30,9 +30,11 @@ with `doas`.
 ## External storage permissions
 
 `scripts/fix-storage-perms.sh` fixes the mount roots under `/mnt` after a disk
-reformat or replacement. Run it with `doas`. It sets the mount root to the
+reformat or replacement. Run it with `doas`. It sets each mount root to the
 homelab user, enables group write and adds an ACL for the Nextcloud container
-user. It does not recurse into existing data.
+user. It does not recurse into the data on those mount roots. It also resolves
+the homelab user's home and sets the same ACL on directories under the storage
+folder, so Nextcloud can move files out of Host Storage.
 
 ## Podman boot recovery
 
