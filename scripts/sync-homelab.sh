@@ -150,8 +150,18 @@ else
   crontab -l > system/crontab 2>/dev/null || true
 fi
 
-# Sanitize: remove entries pointing at non-managed checkouts and raw home paths.
-awk '/^[[:space:]]*(#|$)/ || /(\$HOME|\/home\/[^ ]+)\/(homelab|containers|\.hermes|\.local|storage|\.npm-global)([ \/]|$)/' system/crontab > system/crontab.tmp && mv system/crontab.tmp system/crontab
+# Sanitize: keep only entries that point at managed homelab paths. Buffer comment
+# and blank lines so a dropped entry also drops the heading written above it.
+awk '
+  /^[[:space:]]*(#|$)/ { pending = pending $0 "\n"; next }
+  /(\$HOME|\/home\/[^ ]+)\/(homelab|containers|\.hermes|\.local|\.npm-global)([ \/]|$)/ {
+    printf "%s", pending
+    pending = ""
+    print
+    next
+  }
+  { pending = "" }
+' system/crontab > system/crontab.tmp && mv system/crontab.tmp system/crontab
 sed -i -e "s|$HOME_DIR|\$HOME|g" -e "s|$USER_NAME@|\$(id -un)@|g" system/crontab
 
 # adguard runtime config (sanitized) if readable (repo copy kept otherwise)
