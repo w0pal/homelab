@@ -140,6 +140,7 @@ oniguruma
 openblas
 opencore-amr
 openexr
+openjdk17
 openjpeg
 openldap
 openresolv
