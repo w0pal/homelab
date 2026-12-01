@@ -44,6 +44,16 @@ The tables below show what is live on `takamatsu`. Retired experiments live in `
         <td>Nginx Proxy Manager</td>
         <td>Reverse proxy with web UI for managing proxy hosts, SSL certificates, and access lists</td>
     </tr>
+    <tr>
+        <td><img src="https://cdn.jsdelivr.net/gh/walkxcode/dashboard-icons/svg/docker.svg" width="32" /></td>
+        <td>Docker</td>
+        <td>Docker daemon for container runtime, started as an OpenRC service</td>
+    </tr>
+    <tr>
+        <td><img src="https://cdn.jsdelivr.net/gh/walkxcode/dashboard-icons/svg/nix.svg" width="32" /></td>
+        <td>Nix Daemon</td>
+        <td>Daemon for the Nix package store, started as an OpenRC service</td>
+    </tr>
 </table>
 
 <h2>🔐 Security & Passwords</h2>
@@ -124,6 +134,11 @@ The tables below show what is live on `takamatsu`. Retired experiments live in `
         <td><img src="https://cdn.jsdelivr.net/gh/walkxcode/dashboard-icons/svg/server.svg" width="32" /></td>
         <td>paseo</td>
         <td>Paseo daemon (local AI agent control plane)</td>
+    </tr>
+    <tr>
+        <td><img src="https://cdn.jsdelivr.net/gh/walkxcode/dashboard-icons/svg/terminal.svg" width="32" /></td>
+        <td>kanaos</td>
+        <td>Web service on port 3008 configured via service.yml with local container socket access</td>
     </tr>
 </table>
 
