@@ -22,6 +22,7 @@
         codex
         (php83Packages.composer)
         dmidecode
+        docker-compose
         e2fsprogs
         eza
         fastfetch
