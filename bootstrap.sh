@@ -35,8 +35,10 @@ podman/podman-wordcraft.yml"
 DEFAULT_RUNLEVEL="cgroups
 crond
 dnsmasq
+docker
 local
 mdadm
+nix-daemon
 ntpd
 redis
 sshd

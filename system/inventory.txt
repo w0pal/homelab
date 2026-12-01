@@ -19,9 +19,11 @@ openrc_default:
 cgroups
 crond
 dnsmasq
+docker
 hermes-gateway
 local
 mdadm
+nix-daemon
 ntpd
 paseo
 portfolio-api
