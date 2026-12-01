@@ -22,6 +22,7 @@ dav1d
 dbus
 dnsmasq
 doas
+docker
 dosfstools
 e2fsprogs
 ethtool
