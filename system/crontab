@@ -1,0 +1,23 @@
+# Hermes gateway auto-start + keep-alive
+
+# 9router auto-start + keep-alive
+
+# Hermes watchdog: DNS-aware revive of messaging gateway
+@reboot $HOME/.hermes/watchdog.sh >> $HOME/.hermes/logs/watchdog.log 2>&1
+*/2 * * * * $HOME/.hermes/watchdog.sh >> $HOME/.hermes/logs/watchdog.log 2>&1
+
+# Weekly renewal of the tailscale-issued cert for NPM proxy host 7 (Vaultwarden LAN)
+17 4 * * 1 $HOME/homelab/scripts/renew-takamatsu-cert.sh >> $HOME/.local/log/takamatsu-cert.log 2>&1
+
+*/1 * * * * $HOME/containers/nextcloud/scan-host-storage.sh >> $HOME/containers/nextcloud/scan-cron.log 2>&1
+0 3 * * * $HOME/containers/nextcloud/backup-to-mirror-gentle.sh >> $HOME/.local/log/homelab-backup-mirror.log 2>&1
+
+# Weekly local cleanup: stale Nix generations, npm orphans, unused images
+0 3 * * 0 $HOME/homelab/scripts/cleanup-homelab.sh --apply >> $HOME/.local/log/homelab-cleanup.log 2>&1
+
+# Hourly homelab repo monitor (silent; no Paseo notification)
+0 * * * * cd $HOME/homelab && LIMIT=20 ./scripts/repo-monitor.sh >> $HOME/.local/log/homelab-repo-monitor.log 2>&1
+
+# bansos-router local model daemon (Hermes GitOps model endpoint)
+@reboot $HOME/.nix-profile/bin/node $HOME/.npm-global/lib/node_modules/bansos-router/dist/cli/index.js start --bg >> $HOME/.local/log/bansos-daemon.log 2>&1
+*/2 * * * * $HOME/.nix-profile/bin/node $HOME/.npm-global/lib/node_modules/bansos-router/dist/cli/index.js status --json >/dev/null 2>&1 || $HOME/.nix-profile/bin/node $HOME/.npm-global/lib/node_modules/bansos-router/dist/cli/index.js start --bg >> $HOME/.local/log/bansos-daemon.log 2>&1
