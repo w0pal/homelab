@@ -89,23 +89,30 @@ if [ -f /home/tomori/.bansos/logs/bansosd.log ]; then
   check "no rate limits" $([ "$RL" -eq 0 ] && echo 0 || echo 1)
 fi
 
-# Model ping (lightweight)
+# Model ping (lightweight) - only run if there are changes to commit
+# (skipped when clean to save API tokens)
 printf '%s\n' ""
 printf '%s\n' '--- model ping ---'
 if [ -n "$CURL" ]; then
-  PING=$("$CURL" -sS --max-time 20 http://127.0.0.1:17070/v1/chat/completions \
-    -H 'content-type: application/json' \
-    -H 'authorization: Bearer bansos' \
-    -d '{"model":"deepseek-v4.1-flash-free","messages":[{"role":"user","content":"Reply OK"}],"max_tokens":5}' 2>/dev/null)
-  if printf '%s' "$PING" | grep -q '"choices"'; then
-    printf '  model ping: OK (got response)\n'
-    check "model reachable" 0
-  elif printf '%s' "$PING" | grep -q '429\|limit reached'; then
-    printf '  model ping: RATE LIMITED\n'
-    check "model reachable" 1
+  # Skip model ping if git is clean and synced (no work to do)
+  if [ -n "$DIRTY" ] || [ "$HEAD" != "$UPSTREAM" ]; then
+    PING=$("$CURL" -sS --max-time 20 http://127.0.0.1:17070/v1/chat/completions \
+      -H 'content-type: application/json' \
+      -H 'authorization: Bearer bansos' \
+      -d '{"model":"deepseek-v4.1-flash-free","messages":[{"role":"user","content":"Reply OK"}],"max_tokens":5}' 2>/dev/null)
+    if printf '%s' "$PING" | grep -q '"choices"'; then
+      printf '  model ping: OK (got response)\n'
+      check "model reachable" 0
+    elif printf '%s' "$PING" | grep -q '429\|limit reached'; then
+      printf '  model ping: RATE LIMITED\n'
+      check "model reachable" 1
+    else
+      printf '  model ping: %s\n' "$(printf '%s' "$PING" | head -c 80)"
+      check "model reachable" 1
+    fi
   else
-    printf '  model ping: %s\n' "$(printf '%s' "$PING" | head -c 80)"
-    check "model reachable" 1
+    printf '  model ping: skipped (clean, nothing to commit)\n'
+    check "model reachable" 0
   fi
 fi
 
