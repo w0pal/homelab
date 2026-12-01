@@ -125,11 +125,6 @@ The tables below show what is live on `takamatsu`. Retired experiments live in `
         <td>paseo</td>
         <td>Paseo daemon (local AI agent control plane)</td>
     </tr>
-    <tr>
-        <td><img src="https://cdn.jsdelivr.net/gh/walkxcode/dashboard-icons/svg/server.svg" width="32" /></td>
-        <td>kanaos</td>
-        <td>Minimal self-hosted dashboard on port 3008 with a read-only Podman socket</td>
-    </tr>
 </table>
 
 ---
@@ -147,7 +142,6 @@ Nginx Proxy Manager (192.168.0.240:80, :443, :81)
 
 Direct ports:
         Wordcraft web :8090, file API :8091
-        kanaos dashboard :3008
 ```
 
 ## Service Details
@@ -157,11 +151,12 @@ Direct ports:
 | AdGuard Home | 53 (DNS), 3000 (Web) | host | Built-in |
 | Nginx Proxy Manager | 80, 443, 81 (Admin) | `shared-web` | Auto |
 | Vaultwarden | 8080 (internal) | `shared-web` | `/alive` endpoint |
-| Nextcloud | 80 (via NPM) | `nextcloud_backend`, `shared-web` | MariaDB healthcheck |
+| Nextcloud DB | internal | `nextcloud_backend` | MariaDB healthcheck |
+| Nextcloud Redis | 6379 (internal) | `nextcloud_backend` | Redis healthcheck |
+| Nextcloud Storage Watcher | internal | `nextcloud_default` | inotify poll |
 | Wordcraft | 8090, 8091 | bridge | none |
 | homelab-shell | none (outbound only) | `homelab-shell_default` | none |
 | homelab-fetch | none (outbound only) | `homelab-fetch_default` | none |
-| kanaos | 3008 | bridge | none |
 
 ---
 
@@ -222,9 +217,6 @@ podman-compose -f podman/podman-nextcloud.yml up -d
 
 # Wordcraft (paths assume $HOME)
 podman-compose -f podman/podman-wordcraft.yml up -d
-
-# kanaos dashboard on port 3008
-podman-compose -f podman/podman-kanaos.yml up -d
 
 # Start the containers that already exist, same as boot
 sudo ./scripts/podman-boot.sh
