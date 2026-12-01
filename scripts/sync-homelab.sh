@@ -144,12 +144,15 @@ fi
 } > system/inventory.txt
 
 # user crontab (fallback to crontab -l)
-if [ -r "/etc/crontabs/$USER_NAME" ]; then
+if [ -r "/etc/crontabs/$USER_NAME" ] && [ -s "/etc/crontabs/$USER_NAME" ]; then
   copy_file "/etc/crontabs/$USER_NAME" system/crontab
-else
+elif crontab -l > /dev/null 2>&1; then
   crontab -l > system/crontab 2>/dev/null || true
 fi
 
+# Only sanitize if we actually captured a non-empty crontab; otherwise keep
+# the existing system/crontab so a missing live crontab never wipes the snapshot.
+if [ -s system/crontab ]; then
 # Sanitize: keep only entries that point at managed homelab paths. Buffer comment
 # and blank lines so a dropped entry also drops the heading written above it.
 awk '
@@ -162,7 +165,8 @@ awk '
   }
   { pending = "" }
 ' system/crontab > system/crontab.tmp && mv system/crontab.tmp system/crontab
-sed -i -e "s|$HOME_DIR|\$HOME|g" -e "s|$USER_NAME@|\$(id -un)@|g" system/crontab
+sed -i -e "s|$HOME_DIR|\\$HOME|g" -e "s|$USER_NAME@|\\$(id -un)@|g" system/crontab
+fi
 
 # adguard runtime config (sanitized) if readable (repo copy kept otherwise)
 for agh in "$HOME_DIR"/containers/adguardhome/conf/AdGuardHome.yaml "$HOME_DIR"/containers/adguardhome/AdGuardHome.yaml; do
