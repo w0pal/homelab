@@ -54,6 +54,31 @@ The tables below show what is live on `takamatsu`. Retired experiments live in `
         <td>Nix Daemon</td>
         <td>Daemon for the Nix package store, started as an OpenRC service</td>
     </tr>
+    <tr>
+        <td><img src="https://cdn.jsdelivr.net/gh/walkxcode/dashboard-icons/svg/router.svg" width="32" /></td>
+        <td>9router</td>
+        <td>Routing daemon with model fallback and rate-limit handling, managed by OpenRC</td>
+    </tr>
+    <tr>
+        <td><img src="https://cdn.jsdelivr.net/gh/walkxcode/dashboard-icons/svg/server.svg" width="32" /></td>
+        <td>dnsmasq</td>
+        <td>Local DNS cache and DHCP server, started as an OpenRC service</td>
+    </tr>
+    <tr>
+        <td><img src="https://cdn.jsdelivr.net/gh/walkxcode/dashboard-icons/svg/terminal.svg" width="32" /></td>
+        <td>sshd</td>
+        <td>SSH daemon for remote access, started as an OpenRC service</td>
+    </tr>
+    <tr>
+        <td><img src="https://cdn.jsdelivr.net/gh/walkxcode/dashboard-icons/svg/mdadm.svg" width="32" /></td>
+        <td>mdadm</td>
+        <td>RAID array management, started as an OpenRC service</td>
+    </tr>
+    <tr>
+        <td><img src="https://cdn.jsdelivr.net/gh/walkxcode/dashboard-icons/svg/ntp.svg" width="32" /></td>
+        <td>ntpd</td>
+        <td>Network time synchronization, started as an OpenRC service</td>
+    </tr>
 </table>
 
 <h2>🔐 Security & Passwords</h2>
