@@ -56,7 +56,7 @@ if [ -n "$HERMES" ] && [ -x "$HERMES" ]; then
   JOB_ID=$("$HERMES" cron list 2>/dev/null | awk '/^  [0-9a-f]+ \[/{id=$1} /Name: +homelab-ai-gitops/{print id; exit}')
   if [ -n "$JOB_ID" ]; then
     STATUS=$("$HERMES" cron list 2>/dev/null | grep "$JOB_ID" | grep -oE '\[(active|paused)\]' | tr -d '[]')
-    LAST=$("$HERMES" cron runs "$JOB_ID" --limit 1 2>/dev/null | awk 'NR==1{print $3}')
+    LAST=$("$HERMES" cron runs "$JOB_ID" --limit 1 2>/dev/null | awk 'NR==1{print $2}')
     ERRORS=$("$HERMES" cron runs "$JOB_ID" --limit 3 2>/dev/null | grep -ciE '429|404|Connection error|limit reached')
     printf '  job: %s  status: %s  last run: %s  recent errors: %s\n' "$JOB_ID" "$STATUS" "$LAST" "$ERRORS"
     check "cron active" $([ "$STATUS" = "active" ] && echo 0 || echo 1)
@@ -84,7 +84,9 @@ if [ -n "$CURL" ]; then
 fi
 # Check for rate-limit hits in recent log
 if [ -f /home/tomori/.bansos/logs/bansosd.log ]; then
-  RL=$(tail -n 20 /home/tomori/.bansos/logs/bansosd.log | grep -c '429\|limit reached\|Sign up for free')
+  # Only hard failures count; a fallback line with status=429 means the router
+  # recovered by switching model, so it must not mark the check as failed.
+  RL=$(tail -n 30 /home/tomori/.bansos/logs/bansosd.log | grep -E '429|limit reached|Sign up for free' | grep -cv 'fallback used')
   printf '  recent 429/rate-limit hits: %s\n' "$RL"
   check "no rate limits" $([ "$RL" -eq 0 ] && echo 0 || echo 1)
 fi
@@ -99,7 +101,7 @@ if [ -n "$CURL" ]; then
     PING=$("$CURL" -sS --max-time 20 http://127.0.0.1:17070/v1/chat/completions \
       -H 'content-type: application/json' \
       -H 'authorization: Bearer bansos' \
-      -d '{"model":"deepseek-v4.1-flash-free","messages":[{"role":"user","content":"Reply OK"}],"max_tokens":5}' 2>/dev/null)
+      -d '{"model":"nvidia/nemotron-3.5-lightning:free","messages":[{"role":"user","content":"Reply OK"}],"max_tokens":5}' 2>/dev/null)
     if printf '%s' "$PING" | grep -q '"choices"'; then
       printf '  model ping: OK (got response)\n'
       check "model reachable" 0
