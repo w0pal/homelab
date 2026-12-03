@@ -84,9 +84,8 @@ if [ -n "$CURL" ]; then
 fi
 # Check for rate-limit hits in recent log
 if [ -f /home/tomori/.bansos/logs/bansosd.log ]; then
-  # Only hard failures count; a fallback line with status=429 means the router
-  # recovered by switching model, so it must not mark the check as failed.
-  RL=$(tail -n 30 /home/tomori/.bansos/logs/bansosd.log | grep -E '429|limit reached|Sign up for free' | grep -cv 'fallback used')
+  # Handled 429s (model fallback or tool-vocabulary retry) are not failures.
+  RL=$(tail -n 30 /home/tomori/.bansos/logs/bansosd.log | grep -E '429|limit reached|Sign up for free' | grep -cvE 'fallback used|retrying with its own vocabulary')
   printf '  recent 429/rate-limit hits: %s\n' "$RL"
   check "no rate limits" $([ "$RL" -eq 0 ] && echo 0 || echo 1)
 fi
