@@ -79,6 +79,16 @@ The tables below show what is live on `takamatsu`. Retired experiments live in `
         <td>ntpd</td>
         <td>Network time synchronization, started as an OpenRC service</td>
     </tr>
+    <tr>
+        <td><img src="https://cdn.jsdelivr.net/gh/walkxcode/dashboard-icons/svg/cron.svg" width="32" /></td>
+        <td>crond</td>
+        <td>Cron daemon for scheduled jobs, managed by OpenRC</td>
+    </tr>
+    <tr>
+        <td><img src="https://cdn.jsdelivr.net/gh/walkxcode/dashboard-icons/svg/redis.svg" width="32" /></td>
+        <td>redis</td>
+        <td>In-memory data structure store, managed by OpenRC</td>
+    </tr>
 </table>
 
 <h2>🔐 Security & Passwords</h2>
@@ -180,6 +190,8 @@ Nginx Proxy Manager (192.168.0.240:80, :443, :81)
         ├── Vaultwarden (192.168.0.240:8080)
         └── Nextcloud (:80 internal, shared-web)
 
+Redis is used by Nextcloud for caching and session storage.
+
 Direct ports:
         Wordcraft web :8090, file API :8091
 ```
@@ -197,6 +209,12 @@ Direct ports:
 | Wordcraft | 8090, 8091 | bridge | none |
 | homelab-shell | none (outbound only) | `homelab-shell_default` | none |
 | homelab-fetch | none (outbound only) | `homelab-fetch_default` | none |
+| redis | 6379 (internal) | `nextcloud_backend` | Redis healthcheck |
+| crond | no fixed port (scheduled) | host | system cron |
+| tailscale | 41641 (NAT) | `shared-web` | tailscale status |
+| hermes-gateway | none (Discord) | `shared-web` | /alive endpoint |
+| paseo | none (local API) | `homelab-default` | daemon status |
+| portfolio-api | 3001 (internal) | `homelab-status` | API healthcheck |
 
 ---
 
