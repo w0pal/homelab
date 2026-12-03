@@ -146,11 +146,6 @@ The tables below show what is live on `takamatsu`. Retired experiments live in `
         <th>Description</th>
     </tr>
     <tr>
-        <td><img src="https://cdn.jsdelivr.net/gh/walkxcode/dashboard-icons/svg/terminal.svg" width="32" /></td>
-        <td>homelab-shell</td>
-        <td>Read-only shell worker that polls the portfolio API for jobs</td>
-    </tr>
-    <tr>
         <td><img src="https://cdn.jsdelivr.net/gh/walkxcode/dashboard-icons/svg/server.svg" width="32" /></td>
         <td>homelab-fetch</td>
         <td>Read-only stats collector that pushes fastfetch output from the host to the portfolio Now page</td>
@@ -181,7 +176,7 @@ The tables below show what is live on `takamatsu`. Retired experiments live in `
 
 ## Network Architecture
 
-```
+```text
 Internet / Tailscale
         │
         ▼
@@ -207,7 +202,6 @@ Direct ports:
 | Nextcloud Redis | 6379 (internal) | `nextcloud_backend` | Redis healthcheck |
 | Nextcloud Storage Watcher | internal | `nextcloud_default` | inotify poll |
 | Wordcraft | 8090, 8091 | bridge | none |
-| homelab-shell | none (outbound only) | `homelab-shell_default` | none |
 | homelab-fetch | none (outbound only) | `homelab-fetch_default` | none |
 | redis | 6379 (internal) | `nextcloud_backend` | Redis healthcheck |
 | crond | no fixed port (scheduled) | host | system cron |
@@ -281,7 +275,6 @@ sudo ./scripts/podman-boot.sh
 
 # Image refresh (weekly, Podman auto-update)
 sudo $HOME/homelab/scripts/podman-auto-update.sh
-
 ```
 
 ---
@@ -317,6 +310,3 @@ Template files (`.env.example`) show required variables for local deployment.
 ---
 
 *Purely a hobby. Not production. Just fun.*
-
----
-
