@@ -132,11 +132,6 @@ The tables below show what is live on `takamatsu`. Retired experiments live in `
         <th>Description</th>
     </tr>
     <tr>
-        <td><img src="https://cdn.jsdelivr.net/gh/walkxcode/dashboard-icons/svg/nextcloud.svg" width="32" /></td>
-        <td>Nextcloud</td>
-        <td>File sync and sharing with MariaDB, Redis and a storage watcher; served at nextcloud.lab via NPM</td>
-    </tr>
-    <tr>
         <td><img src="https://cdn.jsdelivr.net/gh/walkxcode/dashboard-icons/svg/file.svg" width="32" /></td>
         <td>Wordcraft</td>
         <td>Static writing web app plus a file API on ports 8090 and 8091</td>
@@ -193,12 +188,11 @@ Internet / Tailscale
 Nginx Proxy Manager (192.168.0.240:80, :443, :81)
         │
         ├── Vaultwarden (192.168.0.240:8080)
-        └── Nextcloud (:80 internal, shared-web)
-
-Redis is used by Nextcloud for caching and session storage.
+        └── (no web file service)
 
 Direct ports:
         Wordcraft web :8090, file API :8091
+        SFTP :22 -> $HOME/storage (backup, usb and ssd symlinks to /mnt disks)
 ```
 
 ## Service Details
@@ -208,12 +202,8 @@ Direct ports:
 | AdGuard Home | 53 (DNS), 3000 (Web) | host | Built-in |
 | Nginx Proxy Manager | 80, 443, 81 (Admin) | `shared-web` | Auto |
 | Vaultwarden | 8080 (internal) | `shared-web` | `/alive` endpoint |
-| Nextcloud DB | internal | `nextcloud_backend` | MariaDB healthcheck |
-| Nextcloud Redis | 6379 (internal) | `nextcloud_backend` | Redis healthcheck |
-| Nextcloud Storage Watcher | internal | `nextcloud_default` | inotify poll |
 | Wordcraft | 8090, 8091 | bridge | none |
 | homelab-fetch | none (outbound only) | `homelab-fetch_default` | none |
-| redis | 6379 (internal) | `nextcloud_backend` | Redis healthcheck |
 | crond | no fixed port (scheduled) | host | system cron |
 | tailscale | 41641 (NAT) | `shared-web` | tailscale status |
 | hermes-gateway | none (Discord) | `shared-web` | /alive endpoint |
@@ -273,9 +263,6 @@ podman-compose -f podman/podman-npm.yml up -d
 
 # homelab-fetch (needs HOMELAB_API_URL / HOMELAB_TRACKER_TOKEN in .env)
 podman-compose -f podman/podman-fetch.yml up -d --build
-
-# Nextcloud (needs MYSQL_* / NEXTCLOUD_* vars in .env)
-podman-compose -f podman/podman-nextcloud.yml up -d
 
 # Wordcraft (paths assume $HOME)
 podman-compose -f podman/podman-wordcraft.yml up -d
