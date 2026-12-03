@@ -34,7 +34,7 @@ If Nix warns that `/nix/var/nix` does not exist, create `/nix/var/nix` and `/nix
 
 ## What stays on apk
 
-The remaining `system/etc/apk/world` entries are boot, firmware, init, network, container and basic shell packages. Examples: `linux-lts`, `linux-firmware-*`, `grub-efi`, `mdadm`, `nftables`, `dnsmasq`, `openssh`, the Podman stack, and basic commands such as `lsblk`, `coreutils`, `sed`, `grep`, `tar`, `curl`, `git` and `rsync`. The 03:00 Nextcloud backup cron calls `rsync` with cron's default PATH, so rsync stays on apk.
+The remaining `system/etc/apk/world` entries are boot, firmware, init, network, container and basic shell packages. Examples: `linux-lts`, `linux-firmware-*`, `grub-efi`, `mdadm`, `nftables`, `dnsmasq`, `openssh`, the Podman stack, and basic commands such as `lsblk`, `coreutils`, `sed`, `grep`, `tar`, `curl`, `git` and `rsync`. The 03:00 snapshot backup cron calls `rsync` with cron's default PATH, so rsync stays on apk.
 
 The OpenRC unit for paseo calls its Nix binary by absolute path. The 9router unit runs the npm-global CLI with the Nix `node`, with auto-update enabled. portfolio-api still calls the Nix `node`, and `ensure-portfolio-api.sh` uses the Nix `tmux`, `npm` and `tailscale` CLI. The apk `tailscale` package still provides `tailscaled` and its OpenRC service; the Nix CLI talks to that daemon and warns about a version mismatch. The apk `zsh` stays because `/bin/zsh` is the login shell in `/etc/passwd` and is the only zsh entry in `/etc/shells`. Changing that needs a root shell change, so the login shell stays on apk while `zsh` typed in a session resolves to Nix.
 
