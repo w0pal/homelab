@@ -85,6 +85,11 @@ The tables below show what is live on `takamatsu`. Retired experiments live in `
         <td>Cron daemon for scheduled jobs, managed by OpenRC</td>
     </tr>
     <tr>
+        <td><img src="https://cdn.jsdelivr.net/gh/walkxcode/dashboard-icons/svg/cgroup.svg" width="32" /></td>
+        <td>cgroups</td>
+        <td>Cgroup v1 controller namespace for OpenRC service isolation, started as an OpenRC service</td>
+    </tr>
+    <tr>
         <td><img src="https://cdn.jsdelivr.net/gh/walkxcode/dashboard-icons/svg/redis.svg" width="32" /></td>
         <td>redis</td>
         <td>In-memory data structure store, managed by OpenRC</td>
