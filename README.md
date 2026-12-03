@@ -50,6 +50,11 @@ The tables below show what is live on `takamatsu`. Retired experiments live in `
         <td>Docker daemon for container runtime, started as an OpenRC service</td>
     </tr>
     <tr>
+        <td><img src="https://cdn.jsdelivr.net/gh/walkxcode/dashboard-icons/svg/local.svg" width="32" /></td>
+        <td>local</td>
+        <td>OpenRC base service (dependency for several others)</td>
+    </tr>
+    <tr>
         <td><img src="https://cdn.jsdelivr.net/gh/walkxcode/dashboard-icons/svg/nix.svg" width="32" /></td>
         <td>Nix Daemon</td>
         <td>Daemon for the Nix package store, started as an OpenRC service</td>
