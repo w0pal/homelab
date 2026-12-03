@@ -157,13 +157,19 @@ if [ -s system/crontab ]; then
 # and blank lines so a dropped entry also drops the heading written above it.
 awk '
   /^[[:space:]]*(#|$)/ { pending = pending $0 "\n"; next }
-  /(\$HOME|\/home\/[^ ]+)\/(homelab|containers|\.hermes|\.local|\.npm-global)([ \/]|$)/ {
-    printf "%s", pending
+  {
+    cmd = ""
+    for (i = 1; i <= NF; i++) {
+      if ($i ~ /^(\$HOME|\/home\/[^ ]+)\//) { cmd = $i; break }
+    }
+    if (cmd ~ /^(\$HOME|\/home\/[^ ]+)\/(homelab|containers|\.hermes|\.local|\.npm-global)([ \/]|$)/) {
+      printf "%s", pending
+      pending = ""
+      print
+      next
+    }
     pending = ""
-    print
-    next
   }
-  { pending = "" }
 ' system/crontab > system/crontab.tmp && mv system/crontab.tmp system/crontab
 sed -i -e "s|$HOME_DIR|\\$HOME|g" -e "s|$USER_NAME@|\\$(id -un)@|g" system/crontab
 fi
