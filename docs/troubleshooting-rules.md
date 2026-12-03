@@ -23,7 +23,6 @@ Use this when a homelab service or a public-facing site looks down. Read `docs/a
 | Tailscale funnel | `curl -sS -o /dev/null -w '%{http_code}\n' https://takamatsu.tailb43e01.ts.net/homelab-status` | `200` |
 | Vercel rewrite | `curl -sS -o /dev/null -w '%{http_code}\n' https://w0pal.my.id/api/homelab` | `200` |
 | Public page | `curl -sS -o /dev/null -w '%{http_code}\n' https://w0pal.my.id/now` | `200` |
-| NPM proxy | `curl -ksS -o /dev/null -w '%{http_code}\n' https://nextcloud.lab/status.php` | `200` |
 | Boot config | `rc-update show default | grep -E 'cgroups|local'` | Both enabled |
 
 ## Homelab status case
@@ -39,10 +38,10 @@ homelab-fetch container
   -> /now polls /api/homelab
 ```
 
-On 2026-11-26 the status was off because `~/Projects/portfolio-web` had only `.data/homelab.json`. The working checkout was still in `~/storage/Projects/portfolio-web`. Starting the API from there restored the chain:
+On 2026-11-26 the status was off because a private checkout had only `.data/homelab.json`. The working checkout was another private checkout. Starting the API from the working private checkout restored the chain:
 
 ```sh
-cd $HOME/storage/Projects/portfolio-web
+cd "$HOME/<private-checkout>"
 node --env-file=.env scripts/dev-api.mjs
 ```
 
@@ -50,7 +49,7 @@ The OpenRC service must use that same path. Check with:
 
 | Command | Expected |
 |---|---|
-| `grep '^directory' /etc/init.d/portfolio-api` | `$HOME/storage/Projects/portfolio-web` |
+| `grep '^directory' /etc/init.d/portfolio-api` | the private checkout path |
 | `ss -ltnp | grep ':3001'` | `0.0.0.0:3001` |
 | `curl http://192.168.0.240:3001/api/homelab` | `200` |
 | `podman logs --tail 5 homelab-fetch` | `pushed #N` |
