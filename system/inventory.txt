@@ -9,7 +9,6 @@ podman_compose_dirs:
 podman-adguard.yml
 podman-fetch.yml
 podman-kanaos.yml
-podman-nextcloud.yml
 podman-npm.yml
 podman-shell.yml
 podman-vaultwarden.yml
