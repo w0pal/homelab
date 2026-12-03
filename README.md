@@ -175,6 +175,11 @@ The tables below show what is live on `takamatsu`. Retired experiments live in `
         <td>kanaos</td>
         <td>Web service on port 3008 configured via service.yml with local container socket access</td>
     </tr>
+    <tr>
+        <td><img src="https://cdn.jsdelivr.net/gh/walkxcode/dashboard-icons/svg/terminal.svg" width="32" /></td>
+        <td>homelab-shell</td>
+        <td>Public read-only shell for the portfolio Terminal page; whitelisted commands execute against read-only host mounts with output posted back. No inbound ports, no container runtime socket.</td>
+    </tr>
 </table>
 
 ---
