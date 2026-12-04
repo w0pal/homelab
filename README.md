@@ -170,12 +170,7 @@ The tables below show what is live on `takamatsu`. Retired experiments live in `
         <td>paseo</td>
         <td>Paseo daemon (local AI agent control plane)</td>
     </tr>
-    <tr>
-        <td><img src="https://cdn.jsdelivr.net/gh/walkxcode/dashboard-icons/svg/terminal.svg" width="32" /></td>
-        <td>kanaos</td>
-        <td>Web service on port 3008 configured via service.yml with local container socket access</td>
-    </tr>
-</table>
+    </table>
 
 ---
 
