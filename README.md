@@ -170,7 +170,12 @@ The tables below show what is live on `takamatsu`. Retired experiments live in `
         <td>paseo</td>
         <td>Paseo daemon (local AI agent control plane)</td>
     </tr>
-    </table>
+    <tr>
+        <td><img src="https://cdn.jsdelivr.net/gh/walkxcode/dashboard-icons/svg/terminal.svg" width="32" /></td>
+        <td>homelab-shell</td>
+        <td>Read-only terminal that executes whitelisted commands and displays fastfetch output</td>
+    </tr>
+</table>
 
 ---
 
