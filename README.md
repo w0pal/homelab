@@ -35,70 +35,65 @@ The tables below show what is live on `takamatsu`. Retired experiments live in `
         <th>Description</th>
     </tr>
     <tr>
-        <td><img src="https://cdn.jsdelivr.net/gh/walkxcode/dashboard-icons/svg/adguard-home.svg" width="32" /></td>
-        <td>AdGuard Home</td>
-        <td>DNS-level ad and tracker blocker for your entire network with custom rewrites (vault.local, lab.tailf2af36.ts.net, etc.)</td>
-    </tr>
-    <tr>
-        <td><img src="https://cdn.jsdelivr.net/gh/walkxcode/dashboard-icons/svg/nginx.svg" width="32" /></td>
-        <td>Nginx Proxy Manager</td>
-        <td>Reverse proxy with web UI for managing proxy hosts, SSL certificates, and access lists</td>
-    </tr>
-    <tr>
         <td><img src="https://cdn.jsdelivr.net/gh/walkxcode/dashboard-icons/svg/docker.svg" width="32" /></td>
         <td>Docker</td>
         <td>Docker daemon for container runtime, started as an OpenRC service</td>
     </tr>
-    <tr>
-        <td><img src="https://cdn.jsdelivr.net/gh/walkxcode/dashboard-icons/svg/local.svg" width="32" /></td>
-        <td>local</td>
-        <td>OpenRC base service (dependency for several others)</td>
-    </tr>
-    <tr>
-        <td><img src="https://cdn.jsdelivr.net/gh/walkxcode/dashboard-icons/svg/nix.svg" width="32" /></td>
-        <td>Nix Daemon</td>
-        <td>Daemon for the Nix package store, started as an OpenRC service</td>
-    </tr>
-    <tr>
-        <td><img src="https://cdn.jsdelivr.net/gh/walkxcode/dashboard-icons/svg/router.svg" width="32" /></td>
-        <td>9router</td>
-        <td>Routing daemon with model fallback and rate-limit handling, managed by OpenRC</td>
-    </tr>
-    <tr>
-        <td><img src="https://cdn.jsdelivr.net/gh/walkxcode/dashboard-icons/svg/server.svg" width="32" /></td>
-        <td>dnsmasq</td>
-        <td>Local DNS cache and DHCP server, started as an OpenRC service</td>
-    </tr>
-    <tr>
-        <td><img src="https://cdn.jsdelivr.net/gh/walkxcode/dashboard-icons/svg/terminal.svg" width="32" /></td>
-        <td>sshd</td>
-        <td>SSH daemon for remote access, started as an OpenRC service</td>
-    </tr>
-    <tr>
-        <td><img src="https://cdn.jsdelivr.net/gh/walkxcode/dashboard-icons/svg/mdadm.svg" width="32" /></td>
-        <td>mdadm</td>
-        <td>RAID array management, started as an OpenRC service</td>
-    </tr>
-    <tr>
-        <td><img src="https://cdn.jsdelivr.net/gh/walkxcode/dashboard-icons/svg/ntp.svg" width="32" /></td>
-        <td>ntpd</td>
-        <td>Network time synchronization, started as an OpenRC service</td>
-    </tr>
-    <tr>
-        <td><img src="https://cdn.jsdelivr.net/gh/walkxcode/dashboard-icons/svg/cron.svg" width="32" /></td>
-        <td>crond</td>
-        <td>Cron daemon for scheduled jobs, managed by OpenRC</td>
-    </tr>
-    <tr>
-        <td><img src="https://cdn.jsdelivr.net/gh/walkxcode/dashboard-icons/svg/cgroup.svg" width="32" /></td>
-        <td>cgroups</td>
-        <td>Cgroup v1 controller namespace for OpenRC service isolation, started as an OpenRC service</td>
-    </tr>
-    <tr>
-        <td><img src="https://cdn.jsdelivr.net/gh/walkxcode/dashboard-icons/svg/redis.svg" width="32" /></td>
-        <td>redis</td>
-        <td>In-memory data structure store, managed by OpenRC</td>
-    </tr>
+   <tr>
+       <td><img src="https://cdn.jsdelivr.net/gh/walkxcode/dashboard-icons/svg/local.svg" width="32" /></td>
+       <td>local</td>
+       <td>OpenRC base service (dependency for several others)</td>
+   </tr>
+   <tr>
+       <td><img src="https://cdn.jsdelivr.net/gh/walkxcode/dashboard-icons/svg/nix.svg" width="32" /></td>
+       <td>Nix Daemon</td>
+       <td>Daemon for the Nix package store, started as an OpenRC service</td>
+   </tr>
+   <tr>
+       <td><img src="https://cdn.jsdelivr.net/gh/walkxcode/dashboard-icons/svg/router.svg" width="32" /></td>
+       <td>9router</td>
+       <td>Routing daemon with model fallback and rate-limit handling, managed by OpenRC</td>
+   </tr>
+   <tr>
+       <td><img src="https://cdn.jsdelivr.net/gh/walkxcode/dashboard-icons/svg/server.svg" width="32" /></td>
+       <td>dnsmasq</td>
+       <td>Local DNS cache and DHCP server, started as an OpenRC service</td>
+   </tr>
+   <tr>
+       <td><img src="https://cdn.jsdelivr.net/gh/walkxcode/dashboard-icons/svg/terminal.svg" width="32" /></td>
+       <td>sshd</td>
+       <td>SSH daemon for remote access, started as an OpenRC service</td>
+   </tr>
+   <tr>
+       <td><img src="https://cdn.jsdelivr.net/gh/walkxcode/dashboard-icons/svg/mdadm.svg" width="32" /></td>
+       <td>mdadm</td>
+       <td>RAID array management, started as an OpenRC service</td>
+   </tr>
+   <tr>
+       <td><img src="https://cdn.jsdelivr.net/gh/walkxcode/dashboard-icons/svg/ntp.svg" width="32" /></td>
+       <td>ntpd</td>
+       <td>Network time synchronization, started as an OpenRC service</td>
+   </tr>
+   <tr>
+       <td><img src="https://cdn.jsdelivr.net/gh/walkxcode/dashboard-icons/svg/cron.svg" width="32" /></td>
+       <td>crond</td>
+       <td>Cron daemon for scheduled jobs, managed by OpenRC</td>
+   </tr>
+   <tr>
+       <td><img src="https://cdn.jsdelivr.net/gh/walkxcode/dashboard-icons/svg/cgroup.svg" width="32" /></td>
+       <td>cgroups</td>
+       <td>Cgroup v1 controller namespace for OpenRC service isolation, started as an OpenRC service</td>
+   </tr>
+   <tr>
+       <td><img src="https://cdn.jsdelivr.net/gh/walkxcode/dashboard-icons/svg/redis.svg" width="32" /></td>
+       <td>redis</td>
+       <td>In-memory data structure store, managed by OpenRC</td>
+   </tr>
+   <tr>
+       <td><img src="https://cdn.jsdelivr.net/gh/walkxcode/dashboard-icons/svg/router.svg" width="32" /></td>
+       <td>custom_init</td>
+       <td>Custom initialization daemon with service startup orchestration</td>
+   </tr>
 </table>
 
 <h2>🔐 Security & Passwords</h2>
