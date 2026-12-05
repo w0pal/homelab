@@ -180,7 +180,9 @@ The tables below show what is live on `takamatsu`. Retired experiments live in `
 Internet / Tailscale
         │
         ▼
-Vaultwarden (192.168.0.240:8080)
+Nginx Proxy Manager (192.168.0.240:80, :443, :81)
+        │
+        ├── Vaultwarden (192.168.0.240:8080)
         └── (no web file service)
 
 Direct ports:
@@ -192,8 +194,9 @@ Direct ports:
 
 | Service | Port(s) | Network | Health Check |
 |---------|---------|---------|--------------|
-|| AdGuard Home | 53 (DNS), 3000 (Web) | host | Built-in |
-|| Vaultwarden | 8080 (internal) | `shared-web` | `/alive` endpoint |
+| AdGuard Home | 53 (DNS), 3000 (Web) | host | Built-in |
+| Nginx Proxy Manager | 80, 443, 81 (Admin) | `shared-web` | Auto |
+| Vaultwarden | 8080 (internal) | `shared-web` | `/alive` endpoint |
 | Wordcraft | 8090, 8091 | bridge | none |
 | homelab-fetch | none (outbound only) | `homelab-fetch_default` | none |
 | crond | no fixed port (scheduled) | host | system cron |
