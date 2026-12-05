@@ -246,11 +246,17 @@ export COMPOSE_PROJECT_NAME="$USER"
 podman-compose -f podman/podman-adguard.yml up -d
 podman-compose -f podman/podman-adguard.yml logs -f
 
+# Nginx Proxy Manager (reverse proxy)
+podman-compose -f podman/podman-npm.yml up -d
+
 # Vaultwarden
 podman-compose -f podman/podman-vaultwarden.yml up -d
 
 # homelab-fetch (needs HOMELAB_API_URL / HOMELAB_TRACKER_TOKEN in .env)
 podman-compose -f podman/podman-fetch.yml up -d --build
+
+# Wordcraft (paths assume $HOME)
+podman-compose -f podman/podman-wordcraft.yml up -d
 
 # Start the containers that already exist, same as boot
 sudo ./scripts/podman-boot.sh
