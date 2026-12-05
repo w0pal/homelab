@@ -124,20 +124,6 @@ The tables below show what is live on `takamatsu`. Retired experiments live in `
     </tr>
 </table>
 
-<h2>☁️ Storage & Docs</h2>
-<table>
-    <tr>
-        <th></th>
-        <th>Name</th>
-        <th>Description</th>
-    </tr>
-    <tr>
-        <td><img src="https://cdn.jsdelivr.net/gh/walkxcode/dashboard-icons/svg/file.svg" width="32" /></td>
-        <td>Wordcraft</td>
-        <td>Static writing web app plus a file API on ports 8090 and 8091</td>
-    </tr>
-</table>
-
 <h2>🤖 Homelab Helpers</h2>
 <table>
     <tr>
@@ -164,11 +150,6 @@ The tables below show what is live on `takamatsu`. Retired experiments live in `
         <td><img src="https://cdn.jsdelivr.net/gh/walkxcode/dashboard-icons/svg/server.svg" width="32" /></td>
         <td>paseo</td>
         <td>Paseo daemon (local AI agent control plane)</td>
-    </tr>
-    <tr>
-        <td><img src="https://cdn.jsdelivr.net/gh/walkxcode/dashboard-icons/svg/terminal.svg" width="32" /></td>
-        <td>homelab-shell</td>
-        <td>Read-only terminal that executes whitelisted commands and displays fastfetch output</td>
     </tr>
 </table>
 
