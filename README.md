@@ -12,11 +12,6 @@ figure out better ways to manage this. This repo works both as
 documentation for myself and as something others can look at to learn from. If you
 find something useful, feel free to use it in your own projects.
 
-The setup includes a mix of media services, personal productivity tools, and
-infrastructure components. Some are for fun, some are for convenience, and
-others are just experiments. Nothing here is production grade. It is my weekend
-project.
-
 Feel free to explore and see how everything is set up. If you have any
 questions or suggestions, you can reach out to me on GitHub (w0pal). If I can help you with something, I
 will be happy to do so.
@@ -35,84 +30,65 @@ The tables below show what is live on `takamatsu`. Retired experiments live in `
         <th>Description</th>
     </tr>
     <tr>
-        <td><img src="https://cdn.jsdelivr.net/gh/walkxcode/dashboard-icons/svg/adguard-home.svg" width="32" /></td>
-        <td>AdGuard Home</td>
-        <td>DNS-level ad and tracker blocker for your entire network with custom rewrites (vault.local, lab.tailf2af36.ts.net, etc.)</td>
-    </tr>
-    <tr>
-        <td><img src="https://cdn.jsdelivr.net/gh/walkxcode/dashboard-icons/svg/nginx.svg" width="32" /></td>
-        <td>Nginx Proxy Manager</td>
-        <td>Reverse proxy with web UI for managing proxy hosts, SSL certificates, and access lists</td>
-    </tr>
-    <tr>
         <td><img src="https://cdn.jsdelivr.net/gh/walkxcode/dashboard-icons/svg/docker.svg" width="32" /></td>
         <td>Docker</td>
         <td>Docker daemon for container runtime, started as an OpenRC service</td>
     </tr>
-    <tr>
-        <td><img src="https://cdn.jsdelivr.net/gh/walkxcode/dashboard-icons/svg/local.svg" width="32" /></td>
-        <td>local</td>
-        <td>OpenRC base service (dependency for several others)</td>
-    </tr>
-    <tr>
-        <td><img src="https://cdn.jsdelivr.net/gh/walkxcode/dashboard-icons/svg/nix.svg" width="32" /></td>
-        <td>Nix Daemon</td>
-        <td>Daemon for the Nix package store, started as an OpenRC service</td>
-    </tr>
-    <tr>
-        <td><img src="https://cdn.jsdelivr.net/gh/walkxcode/dashboard-icons/svg/router.svg" width="32" /></td>
-        <td>9router</td>
-        <td>Routing daemon with model fallback and rate-limit handling, managed by OpenRC</td>
-    </tr>
-    <tr>
-        <td><img src="https://cdn.jsdelivr.net/gh/walkxcode/dashboard-icons/svg/server.svg" width="32" /></td>
-        <td>dnsmasq</td>
-        <td>Local DNS cache and DHCP server, started as an OpenRC service</td>
-    </tr>
-    <tr>
-        <td><img src="https://cdn.jsdelivr.net/gh/walkxcode/dashboard-icons/svg/terminal.svg" width="32" /></td>
-        <td>sshd</td>
-        <td>SSH daemon for remote access, started as an OpenRC service</td>
-    </tr>
-    <tr>
-        <td><img src="https://cdn.jsdelivr.net/gh/walkxcode/dashboard-icons/svg/mdadm.svg" width="32" /></td>
-        <td>mdadm</td>
-        <td>RAID array management, started as an OpenRC service</td>
-    </tr>
-    <tr>
-        <td><img src="https://cdn.jsdelivr.net/gh/walkxcode/dashboard-icons/svg/ntp.svg" width="32" /></td>
-        <td>ntpd</td>
-        <td>Network time synchronization, started as an OpenRC service</td>
-    </tr>
-    <tr>
-        <td><img src="https://cdn.jsdelivr.net/gh/walkxcode/dashboard-icons/svg/cron.svg" width="32" /></td>
-        <td>crond</td>
-        <td>Cron daemon for scheduled jobs, managed by OpenRC</td>
-    </tr>
-    <tr>
-        <td><img src="https://cdn.jsdelivr.net/gh/walkxcode/dashboard-icons/svg/cgroup.svg" width="32" /></td>
-        <td>cgroups</td>
-        <td>Cgroup v1 controller namespace for OpenRC service isolation, started as an OpenRC service</td>
-    </tr>
-    <tr>
-        <td><img src="https://cdn.jsdelivr.net/gh/walkxcode/dashboard-icons/svg/redis.svg" width="32" /></td>
-        <td>redis</td>
-        <td>In-memory data structure store, managed by OpenRC</td>
-    </tr>
-</table>
-
-<h2>🔐 Security & Passwords</h2>
-<table>
-    <tr>
-        <th></th>
-        <th>Name</th>
-        <th>Description</th>
-    </tr>
-    <tr>
-        <td><img src="https://cdn.jsdelivr.net/gh/walkxcode/dashboard-icons/svg/vaultwarden.svg" width="32" /></td>
-        <td>Vaultwarden</td>
-        <td>Lightweight Bitwarden-compatible password manager with WebSocket support for live sync</td>
-    </tr>
+   <tr>
+       <td><img src="https://cdn.jsdelivr.net/gh/walkxcode/dashboard-icons/svg/local.svg" width="32" /></td>
+       <td>local</td>
+       <td>OpenRC base service (dependency for several others)</td>
+   </tr>
+   <tr>
+       <td><img src="https://cdn.jsdelivr.net/gh/walkxcode/dashboard-icons/svg/nix.svg" width="32" /></td>
+       <td>Nix Daemon</td>
+       <td>Daemon for the Nix package store, started as an OpenRC service</td>
+   </tr>
+   <tr>
+       <td><img src="https://cdn.jsdelivr.net/gh/walkxcode/dashboard-icons/svg/router.svg" width="32" /></td>
+       <td>9router</td>
+       <td>Routing daemon with model fallback and rate-limit handling, managed by OpenRC</td>
+   </tr>
+   <tr>
+       <td><img src="https://cdn.jsdelivr.net/gh/walkxcode/dashboard-icons/svg/server.svg" width="32" /></td>
+       <td>dnsmasq</td>
+       <td>Local DNS cache and DHCP server, started as an OpenRC service</td>
+   </tr>
+   <tr>
+       <td><img src="https://cdn.jsdelivr.net/gh/walkxcode/dashboard-icons/svg/terminal.svg" width="32" /></td>
+       <td>sshd</td>
+       <td>SSH daemon for remote access, started as an OpenRC service</td>
+   </tr>
+   <tr>
+       <td><img src="https://cdn.jsdelivr.net/gh/walkxcode/dashboard-icons/svg/mdadm.svg" width="32" /></td>
+       <td>mdadm</td>
+       <td>RAID array management, started as an OpenRC service</td>
+   </tr>
+   <tr>
+       <td><img src="https://cdn.jsdelivr.net/gh/walkxcode/dashboard-icons/svg/ntp.svg" width="32" /></td>
+       <td>ntpd</td>
+       <td>Network time synchronization, started as an OpenRC service</td>
+   </tr>
+   <tr>
+       <td><img src="https://cdn.jsdelivr.net/gh/walkxcode/dashboard-icons/svg/cron.svg" width="32" /></td>
+       <td>crond</td>
+       <td>Cron daemon for scheduled jobs, managed by OpenRC</td>
+   </tr>
+   <tr>
+       <td><img src="https://cdn.jsdelivr.net/gh/walkxcode/dashboard-icons/svg/cgroup.svg" width="32" /></td>
+       <td>cgroups</td>
+       <td>Cgroup v1 controller namespace for OpenRC service isolation, started as an OpenRC service</td>
+   </tr>
+   <tr>
+       <td><img src="https://cdn.jsdelivr.net/gh/walkxcode/dashboard-icons/svg/redis.svg" width="32" /></td>
+       <td>redis</td>
+       <td>In-memory data structure store, managed by OpenRC</td>
+   </tr>
+   <tr>
+       <td><img src="https://cdn.jsdelivr.net/gh/walkxcode/dashboard-icons/svg/router.svg" width="32" /></td>
+       <td>custom_init</td>
+       <td>Custom initialization daemon with service startup orchestration</td>
+   </tr>
 </table>
 
 <h2>🌐 Remote Access</h2>
@@ -132,16 +108,6 @@ The tables below show what is live on `takamatsu`. Retired experiments live in `
 <h2>🤖 Homelab Helpers</h2>
 <table>
     <tr>
-        <th></th>
-        <th>Name</th>
-        <th>Description</th>
-    </tr>
-    <tr>
-        <td><img src="https://cdn.jsdelivr.net/gh/walkxcode/dashboard-icons/svg/server.svg" width="32" /></td>
-        <td>homelab-fetch</td>
-        <td>Read-only stats collector that pushes fastfetch output from the host to the portfolio Now page</td>
-    </tr>
-    <tr>
         <td><img src="https://cdn.jsdelivr.net/gh/walkxcode/dashboard-icons/svg/robot.svg" width="32" /></td>
         <td>Hermes Gateway</td>
         <td>Discord bot runtime under OpenRC; shares skills from ~/.agents/skills</td>
@@ -158,48 +124,24 @@ The tables below show what is live on `takamatsu`. Retired experiments live in `
     </tr>
 </table>
 
-☁️ Storage & Docs
-<table>
-    <tr>
-        <th></th>
-        <th>Name</th>
-        <th>Description</th>
-    </tr>
-    <tr>
-        <td><img src="https://cdn.jsdelivr.net/gh/walkxcode/dashboard-icons/svg/file.svg" width="32" /></td>
-        <td>Wordcraft</td>
-        <td>Static writing web app plus a file API on ports 8090 and 8091</td>
-    </tr>
-</table>
-
 ---
 
 ## Network Architecture
 
 ```text
-Nginx Proxy Manager (192.168.0.240:80, :443, :81)
-        │
-        ├── Vaultwarden (192.168.0.240:8080)
-        └── (no web file service)
 Direct ports:
-        Wordcraft web :8090, file API :8091
-        SFTP :22 -> $HOME/storage (backup, usb and ssd symlinks to /mnt disks)
+    SFTP :22 -> $HOME/storage (backup, usb and ssd symlinks to /mnt disks)
 ```
 
 ## Service Details
 
 | Service | Port(s) | Network | Health Check |
 |---------|---------|---------|--------------|
-|| AdGuard Home | 53 (DNS), 3000 (Web) | host | Built-in |
-|| Nginx Proxy Manager | 80, 443, 81 (Admin) | `shared-web` | Auto |
-|| Vaultwarden | 8080 (internal) | `shared-web` | `/alive` endpoint |
-|| homelab-fetch | none (outbound only) | `homelab-fetch_default` | none |
-|| Wordcraft | 8090, 8091 | bridge | none |
-|| crond | no fixed port (scheduled) | host | system cron |
-|| tailscale | 41641 (NAT) | `shared-web` | tailscale status |
-|| hermes-gateway | none (Discord) | `shared-web` | /alive endpoint |
-|| paseo | none (local API) | `homelab-default` | daemon status |
-|| portfolio-api | 3001 (internal) | `homelab-status` | API healthcheck |
+| crond | no fixed port (scheduled) | host | system cron |
+| tailscale | 41641 (NAT) | `shared-web` | tailscale status |
+| hermes-gateway | none (Discord) | `shared-web` | /alive endpoint |
+| paseo | none (local API) | `homelab-default` | daemon status |
+| portfolio-api | 3001 (internal) | `homelab-status` | API healthcheck |
 
 ---
 
@@ -242,22 +184,6 @@ Set `COMPOSE_PROJECT_NAME` so the project name matches what `bootstrap.sh` used.
 ```bash
 export COMPOSE_PROJECT_NAME="$USER"
 
-# AdGuard Home
-podman-compose -f podman/podman-adguard.yml up -d
-podman-compose -f podman/podman-adguard.yml logs -f
-
-# Nginx Proxy Manager (reverse proxy)
-podman-compose -f podman/podman-npm.yml up -d
-
-# Vaultwarden
-podman-compose -f podman/podman-vaultwarden.yml up -d
-
-# homelab-fetch (needs HOMELAB_API_URL / HOMELAB_TRACKER_TOKEN in .env)
-podman-compose -f podman/podman-fetch.yml up -d --build
-
-# Wordcraft (paths assume $HOME)
-podman-compose -f podman/podman-wordcraft.yml up -d
-
 # Start the containers that already exist, same as boot
 sudo ./scripts/podman-boot.sh
 
@@ -275,8 +201,6 @@ Automation notes live in `docs/`, one file per topic:
 - [Bot](docs/bot.md), Renovate dependency updates.
 - [Issues](docs/issues.md), known behavior that looks like a bug and where to check real failures.
 - [Auto commit](docs/auto-commit.md), the Hermes GitOps cron and the Paseo repo monitor.
-- [Nginx Proxy Manager](podman/podman-npm.yml), reverse proxy setup and weekly restart.
-- [Wordcraft](podman/podman-wordcraft.yml), static writing app restart.
 
 ---
 
