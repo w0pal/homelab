@@ -149,11 +149,6 @@ Direct ports:
 
 | Service | Port(s) | Network | Health Check |
 |---------|---------|---------|--------------|
-|| AdGuard Home | 53 (DNS), 3000 (Web) | host | Built-in |
-|| Nginx Proxy Manager | 80, 443, 81 (Admin) | `shared-web` | Auto |
-|| Vaultwarden | 8080 (internal) | `shared-web` | `/alive` endpoint |
-|| homelab-fetch | none (outbound only) | `homelab-fetch_default` | none |
-|| Wordcraft | 8090, 8091 | bridge | none |
 || crond | no fixed port (scheduled) | host | system cron |
 || tailscale | 41641 (NAT) | `shared-web` | tailscale status |
 || hermes-gateway | none (Discord) | `shared-web` | /alive endpoint |
@@ -201,22 +196,6 @@ Set `COMPOSE_PROJECT_NAME` so the project name matches what `bootstrap.sh` used.
 ```bash
 export COMPOSE_PROJECT_NAME="$USER"
 
-# AdGuard Home
-podman-compose -f podman/podman-adguard.yml up -d
-podman-compose -f podman/podman-adguard.yml logs -f
-
-# Nginx Proxy Manager (reverse proxy)
-podman-compose -f podman/podman-npm.yml up -d
-
-# Vaultwarden
-podman-compose -f podman/podman-vaultwarden.yml up -d
-
-# homelab-fetch (needs HOMELAB_API_URL / HOMELAB_TRACKER_TOKEN in .env)
-podman-compose -f podman/podman-fetch.yml up -d --build
-
-# Wordcraft (paths assume $HOME)
-podman-compose -f podman/podman-wordcraft.yml up -d
-
 # Start the containers that already exist, same as boot
 sudo ./scripts/podman-boot.sh
 
@@ -234,8 +213,6 @@ Automation notes live in `docs/`, one file per topic:
 - [Bot](docs/bot.md), Renovate dependency updates.
 - [Issues](docs/issues.md), known behavior that looks like a bug and where to check real failures.
 - [Auto commit](docs/auto-commit.md), the Hermes GitOps cron and the Paseo repo monitor.
-- [Nginx Proxy Manager](podman/podman-npm.yml), reverse proxy setup and weekly restart.
-- [Wordcraft](podman/podman-wordcraft.yml), static writing app restart.
 
 ---
 
