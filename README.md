@@ -161,8 +161,17 @@ The tables below show what is live on `takamatsu`. Retired experiments live in `
 Internet / Tailscale
         │
         ▼
-Vaultwarden (192.168.0.240:8080)
-        └── (no web file service)
+AdGuard Home (DNS: port 53, Dashboard: port 3000) [host]
+        │
+        ▼
+Tailscale mesh VPN (NAT: port 41641)
+        │
+        ▼
+Nginx Proxy Manager (HTTP: ports 80/443, Admin: port 81) [shared-web]
+        │
+        ├─── Vaultwarden (API: port 8080 internal) [shared-web]
+        │
+        └─── Wordcraft (Web: ports 8090/8091) [bridge network]
 
 Direct ports:
         SFTP :22 -> $HOME/storage (backup, usb and ssd symlinks to /mnt disks)
@@ -173,13 +182,15 @@ Direct ports:
 | Service | Port(s) | Network | Health Check |
 |---------|---------|---------|--------------|
 || AdGuard Home | 53 (DNS), 3000 (Web) | host | Built-in |
+|| Nginx Proxy Manager | 80, 443, 81 (Admin) | `shared-web` | Auto |
 || Vaultwarden | 8080 (internal) | `shared-web` | `/alive` endpoint |
-| homelab-fetch | none (outbound only) | `homelab-fetch_default` | none |
-| crond | no fixed port (scheduled) | host | system cron |
-| tailscale | 41641 (NAT) | `shared-web` | tailscale status |
-| hermes-gateway | none (Discord) | `shared-web` | /alive endpoint |
-| paseo | none (local API) | `homelab-default` | daemon status |
-| portfolio-api | 3001 (internal) | `homelab-status` | API healthcheck |
+|| homelab-fetch | none (outbound only) | `homelab-fetch_default` | none |
+|| Wordcraft | 8090, 8091 | bridge | none |
+|| crond | no fixed port (scheduled) | host | system cron |
+|| tailscale | 41641 (NAT) | `shared-web` | tailscale status |
+|| hermes-gateway | none (Discord) | `shared-web` | /alive endpoint |
+|| paseo | none (local API) | `homelab-default` | daemon status |
+|| portfolio-api | 3001 (internal) | `homelab-status` | API healthcheck |
 
 ---
 
