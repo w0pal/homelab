@@ -275,6 +275,8 @@ Automation notes live in `docs/`, one file per topic:
 - [Bot](docs/bot.md), Renovate dependency updates.
 - [Issues](docs/issues.md), known behavior that looks like a bug and where to check real failures.
 - [Auto commit](docs/auto-commit.md), the Hermes GitOps cron and the Paseo repo monitor.
+- [Nginx Proxy Manager](podman/podman-npm.yml), reverse proxy setup and weekly restart.
+- [Wordcraft](podman/podman-wordcraft.yml), static writing app restart.
 
 ---
 
