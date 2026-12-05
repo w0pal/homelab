@@ -40,11 +40,6 @@ The tables below show what is live on `takamatsu`. Retired experiments live in `
         <td>DNS-level ad and tracker blocker for your entire network with custom rewrites (vault.local, lab.tailf2af36.ts.net, etc.)</td>
     </tr>
     <tr>
-        <td><img src="https://cdn.jsdelivr.net/gh/walkxcode/dashboard-icons/svg/nginx.svg" width="32" /></td>
-        <td>Nginx Proxy Manager</td>
-        <td>Reverse proxy with web UI for managing proxy hosts, SSL certificates, and access lists</td>
-    </tr>
-    <tr>
         <td><img src="https://cdn.jsdelivr.net/gh/walkxcode/dashboard-icons/svg/docker.svg" width="32" /></td>
         <td>Docker</td>
         <td>Docker daemon for container runtime, started as an OpenRC service</td>
@@ -185,9 +180,7 @@ The tables below show what is live on `takamatsu`. Retired experiments live in `
 Internet / Tailscale
         │
         ▼
-Nginx Proxy Manager (192.168.0.240:80, :443, :81)
-        │
-        ├── Vaultwarden (192.168.0.240:8080)
+Vaultwarden (192.168.0.240:8080)
         └── (no web file service)
 
 Direct ports:
@@ -199,9 +192,8 @@ Direct ports:
 
 | Service | Port(s) | Network | Health Check |
 |---------|---------|---------|--------------|
-| AdGuard Home | 53 (DNS), 3000 (Web) | host | Built-in |
-| Nginx Proxy Manager | 80, 443, 81 (Admin) | `shared-web` | Auto |
-| Vaultwarden | 8080 (internal) | `shared-web` | `/alive` endpoint |
+|| AdGuard Home | 53 (DNS), 3000 (Web) | host | Built-in |
+|| Vaultwarden | 8080 (internal) | `shared-web` | `/alive` endpoint |
 | Wordcraft | 8090, 8091 | bridge | none |
 | homelab-fetch | none (outbound only) | `homelab-fetch_default` | none |
 | crond | no fixed port (scheduled) | host | system cron |
