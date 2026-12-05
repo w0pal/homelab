@@ -96,20 +96,6 @@ The tables below show what is live on `takamatsu`. Retired experiments live in `
    </tr>
 </table>
 
-<h2>🔐 Security & Passwords</h2>
-<table>
-    <tr>
-        <th></th>
-        <th>Name</th>
-        <th>Description</th>
-    </tr>
-    <tr>
-        <td><img src="https://cdn.jsdelivr.net/gh/walkxcode/dashboard-icons/svg/vaultwarden.svg" width="32" /></td>
-        <td>Vaultwarden</td>
-        <td>Lightweight Bitwarden-compatible password manager with WebSocket support for live sync</td>
-    </tr>
-</table>
-
 <h2>🌐 Remote Access</h2>
 <table>
     <tr>
@@ -130,11 +116,6 @@ The tables below show what is live on `takamatsu`. Retired experiments live in `
         <th></th>
         <th>Name</th>
         <th>Description</th>
-    </tr>
-    <tr>
-        <td><img src="https://cdn.jsdelivr.net/gh/walkxcode/dashboard-icons/svg/server.svg" width="32" /></td>
-        <td>homelab-fetch</td>
-        <td>Read-only stats collector that pushes fastfetch output from the host to the portfolio Now page</td>
     </tr>
     <tr>
         <td><img src="https://cdn.jsdelivr.net/gh/walkxcode/dashboard-icons/svg/robot.svg" width="32" /></td>
