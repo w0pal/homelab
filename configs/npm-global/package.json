@@ -3,7 +3,7 @@
   "private": true,
   "dependencies": {
     "@tencent-ai/codebuddy-code": "2.187.0",
-    "9router": "0.5.123",
+    "9router": "0.5.128",
     "bansos-router": "0.6.4",
     "vercel": "68.0.0"
   }
