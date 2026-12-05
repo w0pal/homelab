@@ -40,6 +40,11 @@ The tables below show what is live on `takamatsu`. Retired experiments live in `
         <td>DNS-level ad and tracker blocker for your entire network with custom rewrites (vault.local, lab.tailf2af36.ts.net, etc.)</td>
     </tr>
     <tr>
+        <td><img src="https://cdn.jsdelivr.net/gh/walkxcode/dashboard-icons/svg/nginx.svg" width="32" /></td>
+        <td>Nginx Proxy Manager</td>
+        <td>Reverse proxy with web UI for managing proxy hosts, SSL certificates, and access lists</td>
+    </tr>
+    <tr>
         <td><img src="https://cdn.jsdelivr.net/gh/walkxcode/dashboard-icons/svg/docker.svg" width="32" /></td>
         <td>Docker</td>
         <td>Docker daemon for container runtime, started as an OpenRC service</td>
