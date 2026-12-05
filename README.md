@@ -177,22 +177,12 @@ The tables below show what is live on `takamatsu`. Retired experiments live in `
 ## Network Architecture
 
 ```text
-Internet / Tailscale
+Nginx Proxy Manager (192.168.0.240:80, :443, :81)
         │
-        ▼
-AdGuard Home (DNS: port 53, Dashboard: port 3000) [host]
-        │
-        ▼
-Tailscale mesh VPN (NAT: port 41641)
-        │
-        ▼
-Nginx Proxy Manager (HTTP: ports 80/443, Admin: port 81) [shared-web]
-        │
-        ├─── Vaultwarden (API: port 8080 internal) [shared-web]
-        │
-        └─── Wordcraft (Web: ports 8090/8091) [bridge network]
-
+        ├── Vaultwarden (192.168.0.240:8080)
+        └── (no web file service)
 Direct ports:
+        Wordcraft web :8090, file API :8091
         SFTP :22 -> $HOME/storage (backup, usb and ssd symlinks to /mnt disks)
 ```
 
