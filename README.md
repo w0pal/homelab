@@ -34,6 +34,16 @@ The tables below show what is live on `takamatsu`. Retired experiments live in `
         <th>Name</th>
         <th>Description</th>
     </tr>
+    <tr>
+        <td><img src="https://cdn.jsdelivr.net/gh/walkxcode/dashboard-icons/svg/adguard-home.svg" width="32" /></td>
+        <td>AdGuard Home</td>
+        <td>DNS-level ad and tracker blocker for the whole network with custom rewrites</td>
+    </tr>
+    <tr>
+        <td><img src="https://cdn.jsdelivr.net/gh/walkxcode/dashboard-icons/svg/nginx.svg" width="32" /></td>
+        <td>Nginx Proxy Manager</td>
+        <td>Reverse proxy with web UI for proxy hosts, SSL certificates, and access lists</td>
+    </tr>
      <tr>
          <td><img src="https://cdn.jsdelivr.gh/walkxcode/dashboard-icons/svg/docker.svg" width="32" /></td>
          <td>Docker</td>
@@ -101,6 +111,20 @@ The tables below show what is live on `takamatsu`. Retired experiments live in `
    </tr>
 </table>
 
+<h2>🔐 Security & Passwords</h2>
+<table>
+    <tr>
+        <th></th>
+        <th>Name</th>
+        <th>Description</th>
+    </tr>
+    <tr>
+        <td><img src="https://cdn.jsdelivr.net/gh/walkxcode/dashboard-icons/svg/vaultwarden.svg" width="32" /></td>
+        <td>Vaultwarden</td>
+        <td>Lightweight Bitwarden-compatible password manager with WebSocket support for live sync</td>
+    </tr>
+</table>
+
 <h2>🌐 Remote Access</h2>
 <table>
     <tr>
@@ -123,6 +147,11 @@ The tables below show what is live on `takamatsu`. Retired experiments live in `
         <th>Description</th>
     </tr>
     <tr>
+        <td><img src="https://cdn.jsdelivr.net/gh/walkxcode/dashboard-icons/svg/server.svg" width="32" /></td>
+        <td>homelab-fetch</td>
+        <td>Read-only stats collector that pushes fastfetch output to the portfolio Now page</td>
+    </tr>
+    <tr>
         <td><img src="https://cdn.jsdelivr.net/gh/walkxcode/dashboard-icons/svg/robot.svg" width="32" /></td>
         <td>Hermes Gateway</td>
         <td>Discord bot runtime under OpenRC; shares skills from ~/.agents/skills</td>
@@ -139,14 +168,31 @@ The tables below show what is live on `takamatsu`. Retired experiments live in `
     </tr>
 </table>
 
-
+☁️ Storage & Docs
+<table>
+    <tr>
+        <th></th>
+        <th>Name</th>
+        <th>Description</th>
+    </tr>
+    <tr>
+        <td><img src="https://cdn.jsdelivr.net/gh/walkxcode/dashboard-icons/svg/file.svg" width="32" /></td>
+        <td>Wordcraft</td>
+        <td>Static writing web app plus a file API on ports 8090 and 8091</td>
+    </tr>
+</table>
 
 ---
 
 ## Network Architecture
 
 ```text
+Nginx Proxy Manager (192.168.0.240:80, :443, :81)
+        │
+        └── Vaultwarden (192.168.0.240:8080)
 Direct ports:
+    AdGuard Home :53 (DNS), :3000 (web)
+    Wordcraft web :8090, file API :8091
     SFTP :22 -> $HOME/storage (backup, usb and ssd symlinks to /mnt disks)
 ```
 
@@ -154,6 +200,11 @@ Direct ports:
 
 | Service | Port(s) | Network | Health Check |
 |---------|---------|---------|--------------|
+|| AdGuard Home | 53 (DNS), 3000 (web) | host | Built-in |
+|| Nginx Proxy Manager | 80, 443, 81 (admin) | `shared-web` | Auto |
+|| Vaultwarden | 8080 (internal) | `shared-web` | `/alive` endpoint |
+|| Wordcraft | 8090, 8091 | bridge | none |
+|| homelab-fetch | none (outbound only) | `homelab-fetch_default` | none |
 || crond | no fixed port (scheduled) | host | system cron |
 || tailscale | 41641 (NAT) | `shared-web` | tailscale status |
 || hermes-gateway | none (Discord) | `shared-web` | /alive endpoint |
