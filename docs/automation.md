@@ -27,6 +27,15 @@ Dry run is the default: `./scripts/cleanup-homelab.sh`.
 apk cache cleaning needs root, so the script skips that step unless it is run
 with `doas`.
 
+## Pinned npm versions after a merge
+
+`scripts/apply-npm-pins.sh` runs from root's crontab every minute. It reads the
+merged `configs/npm-global/package.json` from `origin/main`, compares it with
+the installed packages and installs the changed ones. If 9router changed, it
+stops the OpenRC service before the install and starts it afterwards. The
+script also reruns `scripts/sync-npm-global.sh` so the repo reflects the live
+version.
+
 ## External storage permissions
 
 `scripts/fix-storage-perms.sh` fixes the mount roots under `/mnt` after a disk
