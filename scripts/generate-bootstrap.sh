@@ -185,6 +185,17 @@ if [ -f "$REPO_DIR/system/crontab" ]; then
   fi
 fi
 
+# Root cron applies merged npm pins and restarts 9router when its version changes.
+if [ -f "$REPO_DIR/scripts/apply-npm-pins.sh" ]; then
+  if [ "$APPLY" = 1 ]; then
+    npm_pin_cron="* * * * * $REPO_DIR/scripts/apply-npm-pins.sh >> $HOME_DIR/.local/log/npm-pins.log 2>&1"
+    cur_root_cron=$(crontab -u root -l 2>/dev/null | grep -v 'apply-npm-pins.sh' || true)
+    printf '%s\n%s\n' "$cur_root_cron" "$npm_pin_cron" | crontab -u root -
+  else
+    printf '[dry-run] install root cron for apply-npm-pins.sh\n'
+  fi
+fi
+
 install_file "$REPO_DIR/configs/zsh/.zshrc" "$HOME_DIR/.zshrc" 644
 for f in "$REPO_DIR"/configs/zsh/* "$REPO_DIR"/configs/zsh/.[!.]*; do
   [ -f "$f" ] || continue
