@@ -44,71 +44,6 @@ The tables below show what is live on `takamatsu`. Retired experiments live in `
         <td>Nginx Proxy Manager</td>
         <td>Reverse proxy with web UI for proxy hosts, SSL certificates, and access lists</td>
     </tr>
-     <tr>
-         <td><img src="https://cdn.jsdelivr.gh/walkxcode/dashboard-icons/svg/docker.svg" width="32" /></td>
-         <td>Docker</td>
-         <td>Docker daemon for container runtime, started as an OpenRC service</td>
-     </tr>
-    <tr>
-        <td><img src="https://cdn.jsdelivr.gh/walkxcode/dashboard-icons/svg/local.svg" width="32" /></td>
-        <td>local</td>
-        <td>Docker daemon for container runtime, started as an OpenRC service</td>
-    </tr>
-   <tr>
-       <td><img src="https://cdn.jsdelivr.net/gh/walkxcode/dashboard-icons/svg/local.svg" width="32" /></td>
-       <td>local</td>
-       <td>OpenRC base service (dependency for several others)</td>
-   </tr>
-   <tr>
-       <td><img src="https://cdn.jsdelivr.net/gh/walkxcode/dashboard-icons/svg/nix.svg" width="32" /></td>
-       <td>Nix Daemon</td>
-       <td>Daemon for the Nix package store, started as an OpenRC service</td>
-   </tr>
-   <tr>
-       <td><img src="https://cdn.jsdelivr.net/gh/walkxcode/dashboard-icons/svg/router.svg" width="32" /></td>
-       <td>9router</td>
-       <td>Routing daemon with model fallback and rate-limit handling, managed by OpenRC</td>
-   </tr>
-   <tr>
-       <td><img src="https://cdn.jsdelivr.net/gh/walkxcode/dashboard-icons/svg/server.svg" width="32" /></td>
-       <td>dnsmasq</td>
-       <td>Local DNS cache and DHCP server, started as an OpenRC service</td>
-   </tr>
-   <tr>
-       <td><img src="https://cdn.jsdelivr.net/gh/walkxcode/dashboard-icons/svg/terminal.svg" width="32" /></td>
-       <td>sshd</td>
-       <td>SSH daemon for remote access, started as an OpenRC service</td>
-   </tr>
-   <tr>
-       <td><img src="https://cdn.jsdelivr.net/gh/walkxcode/dashboard-icons/svg/mdadm.svg" width="32" /></td>
-       <td>mdadm</td>
-       <td>RAID array management, started as an OpenRC service</td>
-   </tr>
-   <tr>
-       <td><img src="https://cdn.jsdelivr.net/gh/walkxcode/dashboard-icons/svg/ntp.svg" width="32" /></td>
-       <td>ntpd</td>
-       <td>Network time synchronization, started as an OpenRC service</td>
-   </tr>
-   <tr>
-       <td><img src="https://cdn.jsdelivr.net/gh/walkxcode/dashboard-icons/svg/cron.svg" width="32" /></td>
-       <td>crond</td>
-       <td>Cron daemon for scheduled jobs, managed by OpenRC</td>
-   </tr>
-   <tr>
-       <td><img src="https://cdn.jsdelivr.net/gh/walkxcode/dashboard-icons/svg/cgroup.svg" width="32" /></td>
-       <td>cgroups</td>
-       <td>Cgroup v1 controller namespace for OpenRC service isolation, started as an OpenRC service</td>
-   </tr>
-   <tr>
-       <td><img src="https://cdn.jsdelivr.net/gh/walkxcode/dashboard-icons/svg/redis.svg" width="32" /></td>
-       <td>redis</td>
-       <td>In-memory data structure store, managed by OpenRC</td>
-   </tr>
-   <tr>
-       <td><img src="https://cdn.jsdelivr.net/gh/walkxcode/dashboard-icons/svg/router.svg" width="32" /></td>
-       <td>custom_init</td>
-       <td>Custom initialization daemon with service startup orchestration</td>
-   </tr>
 </table>
 
 <h2>🔐 Security & Passwords</h2>
@@ -125,20 +60,6 @@ The tables below show what is live on `takamatsu`. Retired experiments live in `
     </tr>
 </table>
 
-<h2>🌐 Remote Access</h2>
-<table>
-    <tr>
-        <th></th>
-        <th>Name</th>
-        <th>Description</th>
-    </tr>
-    <tr>
-        <td><img src="https://cdn.jsdelivr.net/gh/walkxcode/dashboard-icons/svg/tailscale.svg" width="32" /></td>
-        <td>Tailscale</td>
-        <td>WireGuard-based mesh VPN for secure remote access (HTTPS via serve)</td>
-    </tr>
-</table>
-
 <h2>🤖 Homelab Helpers</h2>
 <table>
     <tr>
@@ -150,21 +71,6 @@ The tables below show what is live on `takamatsu`. Retired experiments live in `
         <td><img src="https://cdn.jsdelivr.net/gh/walkxcode/dashboard-icons/svg/server.svg" width="32" /></td>
         <td>homelab-fetch</td>
         <td>Read-only stats collector that pushes fastfetch output to the portfolio Now page</td>
-    </tr>
-    <tr>
-        <td><img src="https://cdn.jsdelivr.net/gh/walkxcode/dashboard-icons/svg/robot.svg" width="32" /></td>
-        <td>Hermes Gateway</td>
-        <td>Discord bot runtime under OpenRC; shares skills from ~/.agents/skills</td>
-    </tr>
-    <tr>
-        <td><img src="https://cdn.jsdelivr.net/gh/walkxcode/dashboard-icons/svg/router.svg" width="32" /></td>
-        <td>9router / portfolio-api</td>
-        <td>Routing daemon and portfolio API, both managed by OpenRC</td>
-    </tr>
-    <tr>
-        <td><img src="https://cdn.jsdelivr.net/gh/walkxcode/dashboard-icons/svg/server.svg" width="32" /></td>
-        <td>paseo</td>
-        <td>Paseo daemon (local AI agent control plane)</td>
     </tr>
 </table>
 
@@ -181,20 +87,6 @@ The tables below show what is live on `takamatsu`. Retired experiments live in `
         <td>Static writing web app plus a file API on ports 8090 and 8091</td>
     </tr>
 </table>
-
----
-
-## Network Architecture
-
-```text
-Nginx Proxy Manager (192.168.0.240:80, :443, :81)
-        │
-        └── Vaultwarden (192.168.0.240:8080)
-Direct ports:
-    AdGuard Home :53 (DNS), :3000 (web)
-    Wordcraft web :8090, file API :8091
-    SFTP :22 -> $HOME/storage (backup, usb and ssd symlinks to /mnt disks)
-```
 
 ## Service Details
 
