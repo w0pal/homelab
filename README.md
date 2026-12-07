@@ -48,9 +48,6 @@ The following services are installed and running on takamatsu, as confirmed by t
 - **ntpd** — time synchronization
 - **paseo** — workflow advisor
 - **portfolio-api** — portfolio backend API
-- **redis** — in-memory data store
-- **sshd** — remote shell
-- **tailscale** — VPN overlay network
 
 ### Custom Init
 - **9router**, **hermes-gateway**, **paseo**, **portfolio-api**
@@ -62,7 +59,6 @@ The following services are installed and running on takamatsu, as confirmed by t
 - **Unmanaged containers**: 0 (fingerprint: 01ba4719c80b6fe9)
 
 ### Network Architecture
-- Tailscale VPN for remote HTTPS access
 - dnsmasq provides DNS and DHCP within the local network
 - Hermes gateway handles internal messaging
 - 9router manages routing and DNS forwarding
