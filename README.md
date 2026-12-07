@@ -23,7 +23,68 @@ will be happy to do so.
 
 ---
 
-## Quick Start
+## Installed Apps
+The following services are installed and running on takamatsu, as confirmed by the latest inventory snapshot from `scripts/sync-homelab.sh`:
+
+### Podman Containers
+- **adguardhome** — network-wide ad blocking (podman-adguard.yml)
+- **homelab-fetch** — system info collector (podman-fetch.yml)
+- **kanaos** — lightweight web interface (podman-kanaos.yml)
+- **nginx-proxy-manager** — reverse proxy and Let's Encrypt manager (podman-npm.yml)
+- **homelab-shell** — administrative console (podman-shell.yml)
+- **vaultwarden** — Bitwarden-compatible server (podman-vaultwarden.yml)
+- **wordcraft-web** — static site server (podman-wordcraft.yml)
+
+### OpenRC Services
+- **9router** — network routing and DNS
+- **cgroups** — cgroup management
+- **crond** — task scheduling
+- **dnsmasq** — DNS and DHCP server
+- **docker** — container runtime
+- **hermes-gateway** — Hermes API gateway
+- **local** — local utilities
+- **mdadm** — RAID disk management
+- **nix-daemon** — Nix store daemon
+- **ntpd** — time synchronization
+- **paseo** — workflow advisor
+- **portfolio-api** — portfolio backend API
+- **redis** — in-memory data store
+- **sshd** — remote shell
+- **tailscale** — VPN overlay network
+
+### Custom Init
+- **9router**, **hermes-gateway**, **paseo**, **portfolio-api**
+
+### Current Runtime
+- **Host**: HP EliteDesk 800 G3 DM 35W
+- **Architecture**: x86_64
+- **OS**: Alpine Linux 3.24.4
+- **Unmanaged containers**: 0 (fingerprint: 01ba4719c80b6fe9)
+
+### Network Architecture
+- Tailscale VPN for remote HTTPS access
+- dnsmasq provides DNS and DHCP within the local network
+- Hermes gateway handles internal messaging
+- 9router manages routing and DNS forwarding
+- Shared web network for Nginx Proxy Manager and Vaultwarden
+- External networks configured for individual compose projects
+
+### Configuration Files
+Configuration for each service lives in `podman/` as individual compose files:
+
+| File | Service |
+|------|---------|
+| `podman/podman-adguard.yml` | Adguard Home |
+| `podman/podman-fetch.yml` | Homelab Fetch |
+| `podman/podman-kanaos.yml` | Kanaos |
+| `podman/podman-npm.yml` | Nginx Proxy Manager |
+| `podman/podman-shell.yml` | Homelab Shell |
+| `podman/podman-vaultwarden.yml` | Vaultwarden |
+| `podman/podman-wordcraft.yml` | Wordcraft Web |
+
+Each compose file defines its own network, environment variables, volumes, and restart policy. See the individual files for details.
+
+### Quick Start
 
 ### Prerequisites
 - Podman and podman-compose
