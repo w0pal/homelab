@@ -16,3 +16,4 @@
 
 # Hourly homelab repo monitor (silent; no Paseo notification)
 0 * * * * cd $HOME/homelab && LIMIT=20 ./scripts/repo-monitor.sh >> $HOME/.local/log/homelab-repo-monitor.log 2>&1
+* * * * * /home/tomori/containers/monitoring/node-exporter/container-names.sh >/dev/null 2>&1
