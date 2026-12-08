@@ -12,30 +12,28 @@ figure out better ways to manage this. This repo works both as
 documentation for myself and as something others can look at to learn from. If you
 find something useful, feel free to use it in your own projects.
 
-The setup includes a mix of media services, personal productivity tools, and
-infrastructure components. Some are for fun, some are for convenience, and
-others are just experiments. Nothing here is production grade. It is my weekend
-project.
-
 Feel free to explore and see how everything is set up. If you have any
 questions or suggestions, you can reach out to me on GitHub (w0pal). If I can help you with something, I
 will be happy to do so.
-
 ---
 
 ## Installed Apps
-The following services are installed and running on takamatsu, as confirmed by the latest inventory snapshot from `scripts/sync-homelab.sh`:
 
 ### Podman Containers
-- **adguardhome** — network-wide ad blocking (podman-adguard.yml)
-- **homelab-fetch** — system info collector (podman-fetch.yml)
-- **kanaos** — lightweight web interface (podman-kanaos.yml)
-- **nginx-proxy-manager** — reverse proxy and Let's Encrypt manager (podman-npm.yml)
-- **homelab-shell** — administrative console (podman-shell.yml)
-- **vaultwarden** — Bitwarden-compatible server (podman-vaultwarden.yml)
-- **wordcraft-web** — static site server (podman-wordcraft.yml)
+The following podman containers are running on takamatsu, confirmed by the latest
+inventory snapshot from `scripts/sync-homelab.sh`:
+
+- **adguard** — network-wide ad blocking (`podman-adguard.yml`)
+- **fetch** — system info collector (`podman-fetch.yml`)
+- **kanaos** — lightweight web interface (`podman-kanaos.yml`)
+- **nginx-proxy-manager** — reverse proxy and Let's Encrypt manager (`podman-npm.yml`)
+- **shell** — administrative console (`podman-shell.yml`)
+- **vaultwarden** — Bitwarden-compatible server (`podman-vaultwarden.yml`)
+- **wordcraft** — static site server (`podman-wordcraft.yml`)
 
 ### OpenRC Services
+The following OpenRC services are enabled by default:
+
 - **9router** — network routing and DNS
 - **cgroups** — cgroup management
 - **crond** — task scheduling
@@ -50,22 +48,47 @@ The following services are installed and running on takamatsu, as confirmed by t
 - **portfolio-api** — portfolio backend API
 
 ### Custom Init
-- **9router**, **hermes-gateway**, **paseo**, **portfolio-api**
+The following services start via custom init scripts (also listed as OpenRC services):
 
-### Current Runtime
+- **9router**
+- **hermes-gateway**
+- **paseo**
+- **portfolio-api**
+
+## Current Runtime
+
 - **Host**: HP EliteDesk 800 G3 DM 35W
 - **Architecture**: x86_64
 - **OS**: Alpine Linux 3.24.4
 - **Unmanaged containers**: 0 (fingerprint: 01ba4719c80b6fe9)
 
-### Network Architecture
+## Network Architecture
+
 - dnsmasq provides DNS and DHCP within the local network
 - Hermes gateway handles internal messaging
 - 9router manages routing and DNS forwarding
 - Shared web network for Nginx Proxy Manager and Vaultwarden
 - External networks configured for individual compose projects
 
-### Configuration Files
+## Service Details
+
+Each service has its own compose configuration under `podman/`. The table below
+lists the file, service name, and primary purpose:
+
+| File | Service | Purpose |
+|------|---------|---------|
+| `podman/podman-adguard.yml` | adguard home | network-wide ad blocking |
+| `podman/podman-fetch.yml` | homelab fetch | system info collector |
+| `podman/podman-kanaos.yml` | kanaos | lightweight web interface |
+| `podman/podman-npm.yml` | nginx-proxy-manager | reverse proxy and Let's Encrypt manager |
+| `podman/podman-shell.yml` | homelab shell | administrative console |
+| `podman/podman-vaultwarden.yml` | vaultwarden | Bitwarden-compatible server |
+| `podman/podman-wordcraft.yml` | wordcraft web | static site server |
+
+OpenRC services are managed via `rc-update` and started at default runlevel.
+
+## Configuration Files
+
 Configuration for each service lives in `podman/` as individual compose files:
 
 | File | Service |
@@ -83,51 +106,11 @@ Each compose file defines its own network, environment variables, volumes, and r
 ### Quick Start
 
 ### Prerequisites
+
 - Podman and podman-compose
 - Tailscale (for remote HTTPS)
 - A domain or Tailscale MagicDNS name
-
-### Deploy All Services
-
-If you are using an AI to clone or troubleshoot this host, read
-`docs/ai-rules.md` first. `AGENTS.md` has the install flow for another machine.
-Private work or professional projects must never
-enter this repo, the inventory, bootstrap, or commit messages.
-
-```bash
-# Clone this repo
-git clone https://github.com/w0pal/homelab.git
-cd homelab
-
-# Apply host config from a fresh clone
-sudo ./bootstrap.sh --apply
-
-# Optional: install packages and start active compose services
-sudo ./bootstrap.sh --apply --packages --containers
-```
-
-### Pinned CLI tools (Nix)
-
-A flake pins userland tools such as btop, eza, fd, ripgrep, yazi, PHP, Go, Claude Code, Codex, Paseo and 9router. `bootstrap.sh --apply --packages` installs the profile, so no manual `npm install -g` is needed for those CLIs. apk still owns the base system, init and services. See `docs/nix.md`.
-
-### Individual Service Commands
-
-Every project lives in its own file under `podman/`. Run one with
-`podman-compose -f`, or bring the existing containers back with the boot script.
-Set `COMPOSE_PROJECT_NAME` so the project name matches what `bootstrap.sh` used.
-
-```bash
-export COMPOSE_PROJECT_NAME="$USER"
-
-# Start the containers that already exist, same as boot
-sudo ./scripts/podman-boot.sh
-
-# Image refresh (weekly, Podman auto-update)
-sudo $HOME/homelab/scripts/podman-auto-update.sh
-```
-
 ---
-
 ## Automation
 
 Automation notes live in `docs/`, one file per topic:
@@ -136,7 +119,6 @@ Automation notes live in `docs/`, one file per topic:
 - [Bot](docs/bot.md), Renovate dependency updates.
 - [Issues](docs/issues.md), known behavior that looks like a bug and where to check real failures.
 - [Auto commit](docs/auto-commit.md), the Hermes GitOps cron and the Paseo repo monitor.
-
 ---
 
 ## Secrets Management
@@ -146,16 +128,12 @@ Automation notes live in `docs/`, one file per topic:
 The AI GitOps cron uses the Git credentials already configured on `takamatsu`. No custom secret is required.
 
 Template files (`.env.example`) show required variables for local deployment.
-
 ---
-
 ## Acknowledgments
 
 - [walkxcode/dashboard-icons](https://github.com/walkxcode/dashboard-icons) for service icons
 - [Renovate](https://github.com/renovatebot/renovate) for automated dependency updates
 - [renovate[bot]](https://github.com/apps/renovate) for automated dependency updates
 - The self-hosted community for inspiration
-
 ---
-
 *Purely a hobby. Not production. Just fun.*
