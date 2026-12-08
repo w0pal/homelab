@@ -23,29 +23,29 @@ will be happy to do so.
 The following podman containers are running on takamatsu, confirmed by the latest
 inventory snapshot from `scripts/sync-homelab.sh`:
 
-- **adguard** — network-wide ad blocking (`podman-adguard.yml`)
-- **fetch** — system info collector (`podman-fetch.yml`)
-- **kanaos** — lightweight web interface (`podman-kanaos.yml`)
-- **nginx-proxy-manager** — reverse proxy and Let's Encrypt manager (`podman-npm.yml`)
-- **shell** — administrative console (`podman-shell.yml`)
-- **vaultwarden** — Bitwarden-compatible server (`podman-vaultwarden.yml`)
-- **wordcraft** — static site server (`podman-wordcraft.yml`)
+- **adguard**: network-wide ad blocking (`podman-adguard.yml`)
+- **fetch**: system info collector (`podman-fetch.yml`)
+- **kanaos**: lightweight web interface (`podman-kanaos.yml`)
+- **nginx-proxy-manager**: reverse proxy and Let's Encrypt manager (`podman-npm.yml`)
+- **shell**: administrative console (`podman-shell.yml`)
+- **vaultwarden**: Bitwarden-compatible server (`podman-vaultwarden.yml`)
+- **wordcraft**: static site server (`podman-wordcraft.yml`)
 
 ### OpenRC Services
 The following OpenRC services are enabled by default:
 
-- **9router** — network routing and DNS
-- **cgroups** — cgroup management
-- **crond** — task scheduling
-- **dnsmasq** — DNS and DHCP server
-- **docker** — container runtime
-- **hermes-gateway** — Hermes API gateway
-- **local** — local utilities
-- **mdadm** — RAID disk management
-- **nix-daemon** — Nix store daemon
-- **ntpd** — time synchronization
-- **paseo** — workflow advisor
-- **portfolio-api** — portfolio backend API
+- **9router**: network routing and DNS
+- **cgroups**: cgroup management
+- **crond**: task scheduling
+- **dnsmasq**: DNS and DHCP server
+- **docker**: container runtime
+- **hermes-gateway**: Hermes API gateway
+- **local**: local utilities
+- **mdadm**: RAID disk management
+- **nix-daemon**: Nix store daemon
+- **ntpd**: time synchronization
+- **paseo**: workflow advisor
+- **portfolio-api**: portfolio backend API
 
 ### Custom Init
 The following services start via custom init scripts (also listed as OpenRC services):
