@@ -4,7 +4,7 @@
   "dependencies": {
     "@tencent-ai/codebuddy-code": "2.189.0",
     "9router": "0.5.128",
-    "bansos-router": "0.6.4",
+    "bansos-router": "0.6.5",
     "vercel": "68.6.0"
   }
 }
