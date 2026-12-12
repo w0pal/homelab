@@ -3,6 +3,10 @@ host_model=HP EliteDesk 800 G3 DM 35W
 arch=x86_64
 os=alpine 3.24.4
 podman_containers:
+homelab-fetch
+homelab-shell
+wordcraft-files
+wordcraft-web
 unmanaged_container_count: 0
 unmanaged_container_fingerprint: 01ba4719c80b6fe9
 podman_compose_dirs:
