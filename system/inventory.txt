@@ -24,12 +24,15 @@ local
 mdadm
 nix-daemon
 ntpd
+opencode-unlimited-guard
+opencode-unlimited-keeper
 paseo
 portfolio-api
 powertop-tune
 redis
 sshd
 tailscale
+warp-svc
 custom_init:
 9router
 hermes-gateway
