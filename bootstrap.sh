@@ -23,7 +23,8 @@ HOME_DIR=$(getent passwd "$USER_NAME" 2>/dev/null | cut -d: -f6)
 CUSTOM_INIT="9router
 hermes-gateway
 paseo
-portfolio-api"
+portfolio-api
+powertop-tune"
 ACTIVE_SERVICES="podman/podman-adguard.yml
 podman/podman-fetch.yml
 podman/podman-kanaos.yml
@@ -39,7 +40,6 @@ local
 mdadm
 nix-daemon
 ntpd
-powertop-tune
 redis
 sshd
 tailscale"
@@ -151,6 +151,10 @@ done
 
 # local.d scripts must be executable or OpenRC's local service skips them.
 install_file "$REPO_DIR/system/etc/local.d/power-powersave.start" /etc/local.d/power-powersave.start 755
+
+# powertop-equivalent tunings (scripts/powertop-tune.sh); installed by the
+# powertop-tune.init service below.
+install_file "$REPO_DIR/scripts/powertop-tune.sh" /usr/local/bin/powertop-tune.sh 755
 
 if [ "$FSTAB" = 1 ]; then
   install_file "$REPO_DIR/system/etc/fstab" /etc/fstab 644

@@ -1,0 +1,12 @@
+#!/sbin/openrc-run
+description="Apply powertop-equivalent power tunings"
+
+depend() {
+	need localmount
+}
+
+start() {
+	ebegin "Applying power tunings"
+	/usr/local/bin/powertop-tune.sh
+	eend $?
+}

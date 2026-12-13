@@ -21,7 +21,7 @@ services=$(printf '%b' "$services" | sort)
 
 runlevels=""
 if [ -f "$REPO/system/etc/runlevels/default.list" ]; then
-  runlevels=$(grep -vE '^(9router|hermes-gateway|paseo|portfolio-api)$' "$REPO/system/etc/runlevels/default.list" 2>/dev/null | sort || true)
+  runlevels=$(grep -vE '^(9router|hermes-gateway|paseo|portfolio-api|powertop-tune)$' "$REPO/system/etc/runlevels/default.list" 2>/dev/null | sort || true)
 fi
 
 {
@@ -161,6 +161,10 @@ done
 
 # local.d scripts must be executable or OpenRC's local service skips them.
 install_file "$REPO_DIR/system/etc/local.d/power-powersave.start" /etc/local.d/power-powersave.start 755
+
+# powertop-equivalent tunings (scripts/powertop-tune.sh); installed by the
+# powertop-tune.init service below.
+install_file "$REPO_DIR/scripts/powertop-tune.sh" /usr/local/bin/powertop-tune.sh 755
 
 if [ "$FSTAB" = 1 ]; then
   install_file "$REPO_DIR/system/etc/fstab" /etc/fstab 644
