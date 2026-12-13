@@ -82,6 +82,8 @@ renovate.json.bak
 **/*.db
 **/*.sqlite*
 **/*.log
+monitoring/node-exporter/textfile/*
+!monitoring/node-exporter/textfile/.gitkeep
 system/etc/doas.conf
 system/etc/doas.d/
 system/etc/wireguard/

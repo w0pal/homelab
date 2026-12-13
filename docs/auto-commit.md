@@ -75,6 +75,14 @@ container, skips anything private, adds a sanitized `podman/podman-<name>.yml`
 for homelab services, and reruns the sync until the count returns to zero.
 That compose file is the tracked change the cron commits.
 
+## Monitoring stack
+
+The live Grafana/Prometheus/node-exporter/cadvisor stack runs as Docker Swarm
+services under Dokploy. Its tracked source/compose is in `monitoring/`; it is
+not managed by `bootstrap.sh` (which handles the Podman services in `podman/`)
+and should not be started alongside the live Swarm stack without changing
+ports/network. See `monitoring/README.md`.
+
 The monitor now also emits a fresh retry token and a content fingerprint while
 the repo is pending. A failed run is retried on the next tick instead of being
 suppressed by identical output, and a same-size file edit still registers as a
