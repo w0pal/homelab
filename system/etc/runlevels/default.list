@@ -10,6 +10,7 @@ nix-daemon
 ntpd
 paseo
 portfolio-api
+powertop-tune
 redis
 sshd
 tailscale

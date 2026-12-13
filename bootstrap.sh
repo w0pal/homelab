@@ -39,6 +39,7 @@ local
 mdadm
 nix-daemon
 ntpd
+powertop-tune
 redis
 sshd
 tailscale"
