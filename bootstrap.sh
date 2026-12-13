@@ -40,9 +40,12 @@ local
 mdadm
 nix-daemon
 ntpd
+opencode-unlimited-guard
+opencode-unlimited-keeper
 redis
 sshd
-tailscale"
+tailscale
+warp-svc"
 
 usage() {
   cat <<'USAGE'
