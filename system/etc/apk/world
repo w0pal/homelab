@@ -51,6 +51,7 @@ grub-efi
 harfbuzz
 highway
 imath
+iptables
 jbig2dec
 keyutils
 krb5
@@ -172,6 +173,7 @@ speex
 speexdsp
 spirv-headers
 sqlite
+sudo
 svt-av1
 tailscale
 tar
