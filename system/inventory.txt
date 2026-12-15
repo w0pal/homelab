@@ -12,7 +12,6 @@ podman-kanaos.yml
 podman-npm.yml
 podman-shell.yml
 podman-vaultwarden.yml
-podman-wordcraft.yml
 openrc_default:
 9router
 cgroups

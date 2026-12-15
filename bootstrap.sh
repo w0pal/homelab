@@ -30,8 +30,7 @@ podman/podman-fetch.yml
 podman/podman-kanaos.yml
 podman/podman-npm.yml
 podman/podman-shell.yml
-podman/podman-vaultwarden.yml
-podman/podman-wordcraft.yml"
+podman/podman-vaultwarden.yml"
 DEFAULT_RUNLEVEL="cgroups
 crond
 dnsmasq
