@@ -5,7 +5,7 @@
 
   # NixOS is glibc + systemd by default. Nothing here selects musl or
   # an alternate init, and there is no apk/OpenRC layer left after install.
-  system.stateVersion = "25.05";
+  system.stateVersion = "26.11";
 
   # --- boot ----------------------------------------------------------------
   boot.loader.grub = {
@@ -18,6 +18,10 @@
   };
 
   boot.kernel.sysctl."vm.swappiness" = 10;
+
+  # Compressed RAM swap ahead of the disk swap; cheap cushion for ollama and
+  # build jobs on a small-RAM box. The disk swap stays as overflow.
+  zramSwap.enable = true;
 
   # --- networking -----------------------------------------------------------
   networking.hostName = "takamatsu";

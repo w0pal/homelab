@@ -19,6 +19,14 @@ compose files can move over with minimal changes.
   volumes and compose files carry over; the process supervision moves to
   systemd units or docker/podman services.
 
+## Target release
+
+NixOS has no LTS branch; each stable gets about seven months of updates. As
+of 2026-12-15, 26.11 "Zokor" is the current stable and 26.05 "Yarara" reaches
+end of life on 2026-12-31. This branch pins `nixos-26.11` for a server. If
+you specifically need Yarara, change the flake input and `system.stateVersion`
+back to 26.05 and accept the shorter support window.
+
 ## 2. Before you touch the machine (do not skip)
 
 1. Inventory:

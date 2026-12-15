@@ -2,7 +2,12 @@
 
 {
   # --- daemons that already have NixOS modules --------------------------------
-  services.tailscale.enable = true;
+  services.tailscale = {
+    enable = true;
+    useRoutingFeatures = "none";
+    extraUpFlags = [ "--accept-dns=false" ];
+    disableTaildrop = true;
+  };
 
   services.redis.servers."main".enable = true;
 
