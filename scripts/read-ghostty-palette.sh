@@ -6,7 +6,20 @@ set -euo pipefail
 
 HOMEP="${HOMEP:-homepc@192.168.0.174}"
 
-cfg="$(ssh -o BatchMode=yes "$HOMEP" 'cat ~/.config/ghostty/config 2>/dev/null || true')"
+if [ "$(id -u)" -eq 0 ]; then
+  echo "Run this as your normal user, not root/doas: it only needs SSH access to homepc." >&2
+  exit 1
+fi
+
+# Use BatchMode only when there is no terminal, so an interactive run can
+# fall back to a password prompt if the SSH key isn't authorized.
+ssh_homep() {
+  local opts=(-o ConnectTimeout=10)
+  if [ ! -t 0 ]; then opts+=(-o BatchMode=yes); fi
+  ssh "${opts[@]}" "$HOMEP" "$@"
+}
+
+cfg="$(ssh_homep 'cat ~/.config/ghostty/config 2>/dev/null || true')"
 
 python3 - "$cfg" <<'PY'
 import re
