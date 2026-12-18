@@ -158,6 +158,8 @@ pixman
 podman
 podman-compose
 powertop
+privoxy
+privoxy-openrc
 procps-ng
 py3-pip
 python3
@@ -178,6 +180,8 @@ sudo
 svt-av1
 tailscale
 tar
+tor
+tor-openrc
 unzip
 util-linux
 vulkan-headers
