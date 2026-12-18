@@ -2,7 +2,7 @@
   "name": "homelab-npm-global",
   "private": true,
   "dependencies": {
-    "@tencent-ai/codebuddy-code": "2.191.1",
+    "@tencent-ai/codebuddy-code": "2.191.3",
     "9router": "0.6.2",
     "bansos-router": "0.6.5",
     "vercel": "68.6.0"
