@@ -189,6 +189,7 @@ vulkan-loader
 wireguard-tools
 wireless-regdb
 wpa_supplicant
+xdg-user-dirs
 zsh
 zsh-vcs
 zstd
