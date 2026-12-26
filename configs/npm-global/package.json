@@ -5,6 +5,6 @@
     "@tencent-ai/codebuddy-code": "2.191.1",
     "9router": "0.6.5",
     "bansos-router": "0.6.5",
-    "vercel": "68.6.0"
+    "vercel": "69.10.0"
   }
 }
