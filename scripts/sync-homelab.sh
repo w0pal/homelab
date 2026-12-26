@@ -113,7 +113,6 @@ fi
   # the repo is reported by count and fingerprint only.
   managed_list=$( {
     printf '%s\n' homelab-fetch homelab-shell kanaos wordcraft-files wordcraft-web
-    find "$REPO_DIR/podman" -maxdepth 1 -name '*.yml' -exec awk '/^[[:space:]]*container_name:/{print $2}' {} + 2>/dev/null
   } | sort -u )
   running_list=$(podman ps --format '{{.Names}}' 2>/dev/null | sort || true)
 
