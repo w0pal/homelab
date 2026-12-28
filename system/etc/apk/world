@@ -39,6 +39,7 @@ gcompat
 gdk-pixbuf
 giflib
 git
+glances
 glib
 gmp
 gnupg
@@ -161,7 +162,9 @@ powertop
 privoxy
 privoxy-openrc
 procps-ng
+py3-fastapi
 py3-pip
+py3-python-jose
 python3
 rav1e
 readline
@@ -184,6 +187,7 @@ tor
 tor-openrc
 unzip
 util-linux
+uvicorn
 vulkan-headers
 vulkan-loader
 wireguard-tools
